@@ -1,0 +1,3564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奇鱼 QIYU · Table for Six 官方 IP</title>
+  <meta name="description" content="Table for Six 官方吉祥物奇鱼 QiYu 桌面电子伙伴官网：会议提醒、番茄钟、AI 对话、塔罗求签、背景音乐、换装与奇遇 Friends 宇宙。" />
+  <style>
+    :root {
+      --cream: #FBF5EA;
+      --paper: #FFFBF3;
+      --kraft: #F1E4CD;
+      --ink: #1B1613;
+      --ink-soft: #5E5147;
+      --orange: #E25A2B;
+      --orange-deep: #B93E14;
+      --pine: #132A2E;
+      --pine-mid: #1F4044;
+      --crimson: #B42B2B;
+      --gold: #E9B95B;
+      --border: rgba(27, 22, 19, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: rgba(27, 22, 19, 0.07);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* ============================================================
+       CHRISTMAS INDIE-GAME STUDIO MULTI-LAYER PARALLAX HERO
+       ============================================================ */
+    .parallax-hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 28px 136px;
+      background:
+        radial-gradient(ellipse at 76% 18%, rgba(233, 185, 91, 0.24) 0%, rgba(233, 185, 91, 0) 48%),
+        radial-gradient(ellipse at 24% 22%, rgba(56, 130, 128, 0.28) 0%, rgba(56, 130, 128, 0) 52%),
+        linear-gradient(180deg, #0D1E24 0%, #152F36 32%, #234749 62%, #3B5B53 84%, #6D7A6E 100%);
+    }
+
+    .px-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .px-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Warm Christmas Fairy Lights String draped at top */
+    .px-lights {
+      height: 140px;
+      bottom: auto;
+      z-index: 6;
+      opacity: 0.92;
+    }
+    .px-mountains-far {
+      top: auto;
+      height: 54%;
+      bottom: -2%;
+      z-index: 2;
+    }
+    .px-pines-mid {
+      top: auto;
+      height: 44%;
+      bottom: -3%;
+      z-index: 3;
+    }
+    /* Grand Illustrated Christmas Tree standing on the right background of Hero */
+    .px-xmas-tree {
+      left: auto;
+      right: -2%;
+      top: auto;
+      bottom: 8%;
+      width: min(560px, 52vw);
+      height: min(680px, 84vh);
+      z-index: 4;
+      opacity: 0.94;
+      filter: drop-shadow(0 24px 48px rgba(6, 16, 20, 0.36));
+    }
+    .px-snow-near {
+      top: auto;
+      height: 26%;
+      bottom: -2px;
+      z-index: 5;
+    }
+    .t46-logo-img {
+      height: 32px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(10, 20, 24, 0.36));
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-brand img {
+      height: 22px;
+      width: auto;
+      opacity: 0.78;
+    }
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 12;
+      width: min(1140px, 100%);
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .t46-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .t46-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-size: clamp(56px, 7.2vw, 92px);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: #FFFBF2;
+      text-shadow: 0 14px 40px rgba(8, 18, 22, 0.45);
+      margin-bottom: 18px;
+    }
+    .hero-title span {
+      display: block;
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(255, 250, 240, 0.86);
+      margin-top: 16px;
+    }
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(255, 248, 236, 0.72);
+      max-width: 470px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(226, 90, 43, 0.40);
+    }
+    .btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); }
+    .btn-glass {
+      background: rgba(255, 251, 243, 0.94);
+      color: var(--ink);
+      box-shadow: 0 10px 26px rgba(10, 18, 22, 0.24);
+    }
+    .btn-glass:hover { background: #fff; transform: translateY(-2px); }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFBF2;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.20); transform: translateY(-2px); }
+    .btn-sm { padding: 8px 16px; font-size: 12.5px; }
+
+    /* Open-air interactive QiYu on the snowy hero (NO box, NO outfits, eye-tracking + strolling + click actions!) */
+    .hero-pet-open {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 390px;
+    }
+    .hero-pet-bubble {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 252, 245, 0.95);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(10, 20, 24, 0.26);
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .hero-pet-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #hero-pet-canvas {
+      width: 100%;
+      height: 370px;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+      filter: drop-shadow(0 20px 28px rgba(8, 18, 22, 0.34));
+    }
+    .hero-pet-tip {
+      margin-top: -10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255, 250, 240, 0.62);
+      pointer-events: none;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.20em;
+      color: rgba(27, 22, 19, 0.48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .scroll-cue i {
+      display: block;
+      width: 1.5px;
+      height: 20px;
+      background: linear-gradient(180deg, rgba(27, 22, 19, 0.42), rgba(27, 22, 19, 0));
+    }
+
+    /* ============================================================
+       MAIN EDITORIAL WRAPPER
+       ============================================================ */
+    .wrap {
+      position: relative;
+      z-index: 14;
+      background: var(--cream);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 72px 0; }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.12;
+    }
+    .sec-desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 620px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       EVENT BANNER CAROUSEL (AUTO-ROTATING MULTI-SLIDE KEY ART)
+       ============================================================ */
+    .event-carousel-outer {
+      position: relative;
+      padding: 0 48px;
+    }
+    .event-carousel {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(19, 42, 46, 0.22);
+      border: 1px solid rgba(233, 185, 91, 0.22);
+      background: var(--pine);
+    }
+    .event-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .event-banner {
+      position: relative;
+      flex: 0 0 100%;
+      min-height: 296px;
+      padding: 44px 56px 52px;
+      color: #FFFDF9;
+      display: grid;
+      grid-template-columns: 1.25fr auto;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      background: var(--pine);
+    }
+    .event-banner-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/friends-banner.jpg');
+      background-size: cover;
+      background-position: 80% 42%;
+      transform: scale(1.04);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .event-banner-bg.workshop-art {
+      background-image:
+        radial-gradient(circle at 82% 38%, rgba(226, 90, 43, 0.42) 0%, rgba(226, 90, 43, 0) 52%),
+        radial-gradient(circle at 64% 85%, rgba(233, 185, 91, 0.26) 0%, rgba(233, 185, 91, 0) 48%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260' fill='none' stroke='%23FFF5E1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M0 40 H420 M0 120 H420 M0 200 H420 M80 0 V260 M200 0 V260 M320 0 V260' stroke-width='0.7' stroke-opacity='0.08'/%3E%3Cg transform='translate(240,26) scale(1.75)'%3E%3Cpath d='M10 10 L18 6 Q24 11 30 6 L38 10 L43 20 L36 23 L35 38 H13 L12 23 L5 20 Z'/%3E%3Cpath d='M19 24 H29 V31 H19 Z'/%3E%3C/g%3E%3Cg transform='translate(328,118) scale(1.55) rotate(-10)'%3E%3Cellipse cx='22' cy='22' rx='18' ry='10'/%3E%3Cpath d='M22 8 V12'/%3E%3C/g%3E%3Cg transform='translate(178,136) scale(1.5) rotate(8)'%3E%3Cpath d='M16 8 H28 V29 A6 6 0 0 1 16 29 Z'/%3E%3Cline x1='16' y1='14' x2='28' y2='14'/%3E%3Cline x1='16' y1='19' x2='28' y2='19'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(118deg, #1E1916 0%, #2C211B 48%, #47281B 100%);
+      background-size: cover, cover, 420px 260px, cover;
+      background-position: center, center, right center, center;
+    }
+    .event-banner:hover .event-banner-bg { transform: scale(1.07); }
+    .event-carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(14, 24, 28, 0.36);
+      backdrop-filter: blur(6px);
+    }
+    .event-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 252, 245, 0.38);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .event-dot.active {
+      width: 24px;
+      background: #FFE09B;
+    }
+    .event-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(27, 22, 19, 0.10);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .event-arrow:hover { background: var(--orange); border-color: var(--orange); color: #FFFDF8; }
+    .event-arrow.prev { left: 0; }
+    .event-arrow.next { right: 0; }
+    .event-banner-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(96deg, rgba(14, 30, 34, 0.96) 0%, rgba(19, 39, 43, 0.86) 44%, rgba(28, 22, 18, 0.40) 76%, rgba(28, 22, 18, 0.20) 100%),
+        radial-gradient(circle at 88% 14%, rgba(233, 185, 91, 0.22), rgba(233, 185, 91, 0) 45%);
+    }
+    .event-banner-content, .event-banner-action { position: relative; z-index: 2; }
+    .ev-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(180, 43, 43, 0.36);
+      border: 1px solid rgba(233, 185, 91, 0.44);
+      color: #FFE09B;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      margin-bottom: 14px;
+    }
+    .event-banner h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .event-banner p {
+      font-size: 14.5px;
+      color: rgba(255, 252, 245, 0.84);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .ev-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ev-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFBF2;
+    }
+
+    /* ============================================================
+       CASE FILE DOSSIER — MUGSHOT WITH P3 WALL + TABLE FOR SIX PLACARD
+       ============================================================ */
+    .dossier-section {
+      background: linear-gradient(180deg, var(--cream) 0%, #F3E8D4 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .dossier-folder {
+      position: relative;
+      background: #F6ECD9;
+      border: 1.5px solid rgba(82, 60, 38, 0.22);
+      border-radius: 18px;
+      padding: 36px 38px 38px;
+      box-shadow:
+        0 24px 56px rgba(42, 30, 18, 0.11),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+    /* Manila folder top tab */
+    .dossier-tab {
+      position: absolute;
+      top: -30px;
+      left: 32px;
+      height: 31px;
+      padding: 0 22px;
+      background: #F6ECD9;
+      border: 1.5px solid rgba(82, 60, 38, 0.22);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      display: inline-flex;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      color: #6E5134;
+    }
+
+    /* Left: Polaroid / Police Mugshot Frame */
+    .mugshot-frame {
+      position: relative;
+      background: #FFFDF8;
+      padding: 12px 12px 44px;
+      border-radius: 4px;
+      box-shadow:
+        0 18px 38px rgba(27, 22, 19, 0.20),
+        0 2px 6px rgba(27, 22, 19, 0.10);
+      transform: rotate(-2deg);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .mugshot-frame:hover { transform: rotate(-0.5deg) scale(1.015); }
+    /* Washi tape holding photo onto dossier */
+    .mugshot-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2.5deg);
+      width: 96px;
+      height: 26px;
+      background: rgba(233, 185, 91, 0.52);
+      border-left: 1px dashed rgba(120, 90, 40, 0.24);
+      border-right: 1px dashed rgba(120, 90, 40, 0.24);
+      backdrop-filter: blur(2px);
+      z-index: 4;
+    }
+    #mugshot-canvas {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: block;
+      background: #EAE5DC;
+      border: 1px solid rgba(27, 22, 19, 0.12);
+    }
+    .mugshot-flash {
+      position: absolute;
+      inset: 12px 12px 44px;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .mugshot-flash.pop { opacity: 0.92; transition: none; }
+    .mugshot-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #5C4E42;
+      letter-spacing: 0.04em;
+    }
+    .stamp-red {
+      position: absolute;
+      right: -14px;
+      bottom: 24px;
+      padding: 5px 12px;
+      border: 2.5px solid var(--crimson);
+      border-radius: 6px;
+      color: var(--crimson);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      transform: rotate(-14deg);
+      background: rgba(255, 251, 243, 0.85);
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    /* Right: Typewriter Dossier Sheet */
+    .dossier-sheet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .dossier-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .dossier-header h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .dossier-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+    }
+    .dossier-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .d-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px dashed rgba(82, 60, 38, 0.26);
+      align-items: baseline;
+    }
+    .d-row:last-child { border-bottom: none; }
+    .d-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #7D5E41;
+      text-transform: uppercase;
+    }
+    .d-val {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .d-val strong { font-weight: 800; color: var(--ink); }
+    .d-badge-t46 {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 5px;
+      background: var(--pine);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+    }
+
+    /* ============================================================
+       FEATURES SHOWCASE (DARK LUXURY PINE-GOLD STUDIO GRID)
+       ============================================================ */
+    .features-band {
+      background: linear-gradient(180deg, #122429 0%, #193238 100%);
+      color: #FFFBF2;
+      position: relative;
+      overflow: hidden;
+    }
+    .features-band .kicker { color: var(--gold); }
+    .features-band .sec-desc { color: rgba(255, 250, 240, 0.72); }
+
+    .feat-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feat-col {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 24px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .feat-col-head {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .feat-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+    }
+    .feat-col-head h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFBF2;
+    }
+    .feat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .feat-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #FFFBF2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+    .feat-item p {
+      font-size: 13px;
+      color: rgba(255, 248, 236, 0.68);
+      line-height: 1.55;
+      padding-left: 14px;
+    }
+
+    /* ============================================================
+       QIYU FRIENDS UNIVERSE
+       ============================================================ */
+    .friends-band {
+      background: linear-gradient(180deg, #F6E9D5 0%, var(--cream) 100%);
+    }
+    .friends-stage-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #B5E5F3 0%, #DFF5FA 42%, #F9DFB1 100%);
+      border: 1px solid rgba(56, 148, 166, 0.22);
+      box-shadow: 0 18px 42px rgba(32, 92, 108, 0.10);
+    }
+    .friends-hint {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      z-index: 3;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(27, 22, 19, 0.48);
+      pointer-events: none;
+    }
+    #friends-stage {
+      width: 100%;
+      height: 310px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #friends-stage:active { cursor: grabbing; }
+    .friends-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .f-card {
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .f-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--orange);
+      box-shadow: 0 10px 24px rgba(226, 90, 43, 0.10);
+    }
+    .f-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+    .f-tag { font-size: 11px; font-weight: 700; color: var(--orange); margin-bottom: 6px; }
+    .f-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.48; }
+
+    .secret-pack-bar {
+      margin-top: 20px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: #171412;
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      box-shadow: 0 18px 40px rgba(26, 21, 18, 0.16);
+    }
+    .secret-pack-bar h4 { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: #FFFDF8; }
+    .secret-pack-bar p { font-size: 13.5px; color: rgba(255, 250, 240, 0.80); line-height: 1.6; max-width: 680px; }
+    .secret-pack-bar code {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFD580;
+      border: 1px solid rgba(255, 213, 128, 0.30);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       QIYU OUTFIT WORKSHOP (COMMUNITY CREATOR HUB)
+       ============================================================ */
+    .workshop-band {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FBF5EA 0%, #F4E9D6 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .workshop-band::before {
+      content: '';
+      position: absolute;
+      inset: -160px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-size: 240px 160px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160' fill='none' stroke='%238B7869' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.22'%3E%3Cg transform='translate(24,22)'%3E%3Cpath d='M10 10 L18 6 Q24 11 30 6 L38 10 L43 20 L36 23 L35 38 H13 L12 23 L5 20 Z'/%3E%3Cpath d='M19 24 H29 V31 H19 Z'/%3E%3C/g%3E%3Cg transform='translate(106,24)'%3E%3Cellipse cx='22' cy='22' rx='18' ry='10'/%3E%3Cpath d='M22 8 V12'/%3E%3Ccircle cx='17' cy='20' r='1.2' fill='%238B7869' fill-opacity='0.22'/%3E%3Ccircle cx='27' cy='20' r='1.2' fill='%238B7869' fill-opacity='0.22'/%3E%3C/g%3E%3Cg transform='translate(186,22)'%3E%3Cpath d='M16 8 H28 V29 A6 6 0 0 1 16 29 Z'/%3E%3Cline x1='16' y1='14' x2='28' y2='14'/%3E%3Cline x1='16' y1='19' x2='28' y2='19'/%3E%3C/g%3E%3Cg transform='translate(64,98)'%3E%3Crect x='4' y='14' width='15' height='11' rx='4'/%3E%3Crect x='25' y='14' width='15' height='11' rx='4'/%3E%3Cline x1='19' y1='19' x2='25' y2='19'/%3E%3C/g%3E%3Cg transform='translate(148,96)'%3E%3Cpath d='M12 14 H32 L29 36 H15 Z'/%3E%3Cline x1='10' y1='14' x2='34' y2='14'/%3E%3Cline x1='22' y1='5' x2='22' y2='14'/%3E%3C/g%3E%3C/svg%3E");
+      animation: wsGarmentScroll 56s linear infinite;
+      will-change: transform;
+    }
+    .workshop-band > .container {
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes wsGarmentScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-240px, -160px, 0); }
+    }
+    .ws-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .ws-preview-card {
+      position: sticky;
+      top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(27, 22, 19, 0.06);
+    }
+    .ws-pet-wrap {
+      position: relative;
+      width: 100%;
+    }
+    #ws-pet-canvas {
+      width: 100%;
+      height: 260px;
+      display: block;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 72%, #FFF3DB 0%, #FFFBF4 75%);
+      transition: background 0.22s ease;
+    }
+    .ws-dark-preview #ws-pet-canvas,
+    .ws-tryon-stage.ws-dark-bg {
+      background: radial-gradient(circle at 50% 72%, #2E2A27 0%, #191715 78%) !important;
+    }
+    .ws-dark-preview .ws-thumb-box {
+      background: #221F1D;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .ws-canvas-stage.ws-dark-bg {
+      background: #1E1B19;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .ws-theme-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 8;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 22, 19, 0.12);
+      background: rgba(255, 253, 248, 0.90);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .ws-theme-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .ws-dark-preview .ws-theme-btn,
+    .ws-dark-bg .ws-theme-btn {
+      background: rgba(42, 38, 35, 0.92);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #FFE09B;
+    }
+    .ws-worn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      min-height: 24px;
+    }
+    .ws-worn-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(226, 90, 43, 0.12);
+      color: var(--orange);
+    }
+    .ws-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ws-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+    }
+    .ws-sort-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: rgba(27, 22, 19, 0.06);
+    }
+    .ws-sort-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ws-sort-tab:hover { color: var(--ink); }
+    .ws-sort-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(27, 22, 19, 0.10);
+    }
+    .ws-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ws-pill {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ws-pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .ws-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ws-card:hover { transform: translateY(-2px); border-color: var(--orange); }
+    .ws-thumb-box {
+      position: relative;
+      height: 118px;
+      border-radius: 14px;
+      background: #FFF9EE;
+      border: 1px solid rgba(27, 22, 19, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ws-slot-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      border: 1px solid rgba(27, 22, 19, 0.08);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .ws-slot-badge:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .ws-thumb-box img { max-width: 84%; max-height: 84%; object-fit: contain; }
+    .ws-card-title { font-size: 14.5px; font-weight: 800; }
+    .ws-card-meta { font-size: 11.5px; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+    .ws-card-actions { display: flex; gap: 5px; align-items: center; }
+    .ws-mini-btn {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .ws-icon-btn {
+      flex: 0 0 auto;
+      padding: 6px 8px;
+    }
+    .ws-mini-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .ws-mini-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .ws-mini-btn.liked { background: rgba(226, 90, 43, 0.12); border-color: var(--orange); color: var(--orange); }
+    .ws-mini-btn.ws-del-btn:hover { border-color: #D93829; color: #D93829; background: rgba(217, 56, 41, 0.08); }
+    .ws-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 120;
+      background: rgba(27, 22, 19, 0.92);
+      color: #FFFDF8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(14, 18, 20, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ws-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .ws-draft-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(226, 90, 43, 0.08);
+      border: 1px dashed rgba(226, 90, 43, 0.35);
+      cursor: pointer;
+      text-align: left;
+    }
+    .ws-draft-chip.hidden { display: none; }
+    .ws-draft-chip img { width: 32px; height: 32px; border-radius: 7px; background: #fff; object-fit: contain; border: 1px solid rgba(27,22,19,0.08); }
+    .ws-modal { position: relative; }
+    .ws-unsaved-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(27, 22, 19, 0.44);
+      backdrop-filter: blur(3px);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ws-unsaved-mask.hidden { display: none; }
+    .ws-unsaved-box {
+      background: #FFFDF8;
+      border-radius: 20px;
+      padding: 20px;
+      width: min(320px, 100%);
+      box-shadow: 0 18px 42px rgba(14,18,20,0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .ws-draw-view, .ws-tryon-view { display: flex; flex-direction: column; gap: 11px; }
+    .ws-tryon-view.hidden, .ws-draw-view.hidden { display: none; }
+    .ws-tryon-stage {
+      position: relative;
+      height: 250px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 72%, #FFF3DB 0%, #FFFBF4 75%);
+      border: 1px solid rgba(27, 22, 19, 0.08);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ws-tryon-stage canvas { width: 100%; height: 100%; display: block; }
+    .ws-field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .ws-field label { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+
+    /* Online Workshop Drawing Modal */
+    .ws-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(18, 22, 24, 0.56);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ws-modal-backdrop.hidden { display: none; }
+    .ws-modal {
+      width: min(540px, 100%);
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 28px 64px rgba(14, 18, 20, 0.30);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ws-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ws-modal-head h3 { font-size: 17px; font-weight: 900; flex: 1; text-align: center; }
+    .ws-back-btn { border: none; background: transparent; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; padding: 5px 8px; border-radius: 8px; }
+    .ws-back-btn:hover { background: rgba(27,22,19,0.06); color: var(--orange); }
+    .ws-close-btn { border: none; background: transparent; font-size: 22px; cursor: pointer; color: var(--ink); padding: 0 6px; line-height: 1; }
+    .ws-draft-banner { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 13px; background: rgba(226,90,43,0.08); border: 1px solid rgba(226,90,43,0.24); }
+    .ws-draft-banner.hidden { display: none; }
+    .ws-draft-banner img { width: 40px; height: 40px; border-radius: 8px; background: #FFFDF8; border: 1px solid rgba(27,22,19,0.08); object-fit: contain; }
+    .ws-wheel { position: relative; width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#32ade6,#007aff,#af52de,#ff2d55,#ff3b30); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 6px rgba(27,22,19,0.18); }
+    .ws-wheel input[type="color"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+    .ws-wheel-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; }
+    .ws-canvas-stage {
+      position: relative;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws-canvas-stage canvas { position: absolute; width: auto; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; touch-action: none; }
+    .ws-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ws-swatch { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(27,22,19,0.18); cursor: pointer; }
+    .ws-swatch.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orange); }
+    .ws-tools { display: flex; gap: 6px; align-items: center; }
+    .ws-inputs { display: flex; gap: 8px; }
+    .ws-inputs input { flex: 1; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; background: #FFFFFF; color: var(--ink); }
+
+    /* ============================================================
+       DOWNLOADS, GUIDE & CHANGELOG
+       ============================================================ */
+    .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .dl-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .dl-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .dl-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+    .dl-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .guide-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-card h4 { font-size: 15px; font-weight: 800; }
+    .guide-steps { padding-left: 16px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+    .guide-steps li { margin-bottom: 4px; }
+    .guide-steps strong { color: var(--ink); }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--kraft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .cmd-box code { background: transparent; padding: 0; font-size: 11px; word-break: break-all; color: var(--ink); }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .changelog-list { display: flex; flex-direction: column; gap: 12px; }
+    .release-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+    .release-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .release-ver { font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+    .release-tag {
+      font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(226, 90, 43, 0.12); color: var(--orange);
+    }
+    .release-date { font-size: 12.5px; color: var(--ink-soft); }
+    .release-items { padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.6; }
+    .release-items li { margin-bottom: 4px; }
+    .release-dls { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    footer {
+      padding: 40px 0 56px;
+      text-align: center;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-top-nav {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+      pointer-events: none;
+    }
+    .hero-top-nav > * { pointer-events: auto; }
+    .hero-nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(16, 30, 34, 0.56);
+      border: 1px solid rgba(255, 250, 240, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .hero-nav-link {
+      color: rgba(255, 252, 245, 0.88);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .hero-nav-link:hover { background: rgba(255, 252, 245, 0.12); color: #FFFDF8; }
+    .hero-nav-link.workshop-cta {
+      background: var(--orange);
+      color: #FFFDF8;
+      box-shadow: 0 4px 14px rgba(226, 90, 43, 0.34);
+    }
+    .hero-nav-link.workshop-cta:hover { background: #EA6436; }
+
+    @media (max-width: 960px) {
+      .hero-inner, .event-banner, .dossier-folder, .feat-groups, .ws-layout, .dl-grid, .guide-grid { grid-template-columns: 1fr; }
+      .ws-grid { grid-template-columns: repeat(2, 1fr); }
+      .ws-preview-card { position: static; }
+      .mugshot-frame { max-width: 320px; margin: 0 auto; }
+      .friends-cards { grid-template-columns: repeat(2, 1fr); }
+      .dossier-folder { padding: 26px 22px; }
+      .event-banner { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HERO: CHRISTMAS WINTER PARALLAX WORLD + LIVE INTERACTIVE QIYU
+       ============================================================ -->
+  <section class="parallax-hero" id="top">
+    <nav class="hero-top-nav" aria-label="主导航">
+      <a href="#top" style="display:inline-flex;align-items:center;text-decoration:none;">
+        <img src="./assets/t46-wordmark-black.png" alt="Table for Six" style="height:22px;filter:brightness(0) invert(1);opacity:0.92;" />
+      </a>
+      <div class="hero-nav-links">
+        <a class="hero-nav-link workshop-cta" href="#workshop">奇鱼服饰工坊</a>
+        <a class="hero-nav-link" href="#dossier">机密档案</a>
+        <a class="hero-nav-link" href="#friends">奇遇 Friends</a>
+        <a class="hero-nav-link" href="#download">下载</a>
+      </div>
+    </nav>
+    <!-- Warm Golden Christmas Fairy Lights draped across top -->
+    <div class="px-layer px-svg px-lights" data-depth="0.06">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path d="M-20,18 Q240,92 480,34 T960,44 T1460,22" fill="none" stroke="rgba(233,185,91,0.34)" stroke-width="2" />
+        <g>
+          <circle cx="120" cy="48" r="5" fill="#FFE29A" opacity="0.9" /><circle cx="120" cy="48" r="14" fill="#E9B95B" opacity="0.22" />
+          <circle cx="240" cy="60" r="4.5" fill="#E25A2B" opacity="0.88" /><circle cx="240" cy="60" r="13" fill="#E25A2B" opacity="0.20" />
+          <circle cx="370" cy="50" r="5" fill="#FFF3C8" opacity="0.92" /><circle cx="370" cy="50" r="15" fill="#E9B95B" opacity="0.22" />
+          <circle cx="520" cy="36" r="4.5" fill="#FFE29A" opacity="0.86" /><circle cx="520" cy="36" r="13" fill="#E9B95B" opacity="0.20" />
+          <circle cx="680" cy="56" r="5" fill="#E25A2B" opacity="0.85" /><circle cx="680" cy="56" r="14" fill="#E25A2B" opacity="0.18" />
+          <circle cx="840" cy="54" r="5" fill="#FFF3C8" opacity="0.92" /><circle cx="840" cy="54" r="15" fill="#E9B95B" opacity="0.22" />
+          <circle cx="1010" cy="44" r="4.5" fill="#FFE29A" opacity="0.88" /><circle cx="1010" cy="44" r="13" fill="#E9B95B" opacity="0.20" />
+          <circle cx="1180" cy="52" r="5" fill="#E25A2B" opacity="0.86" /><circle cx="1180" cy="52" r="14" fill="#E25A2B" opacity="0.18" />
+          <circle cx="1330" cy="34" r="5" fill="#FFF3C8" opacity="0.92" /><circle cx="1330" cy="34" r="15" fill="#E9B95B" opacity="0.22" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Far snowy winter ridges -->
+    <div class="px-layer px-svg px-mountains-far" data-depth="0.22">
+      <svg viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <path d="M0,250 L180,140 L340,220 L560,110 L760,215 L990,125 L1220,205 L1440,145 L1440,480 L0,480 Z" fill="rgba(16, 40, 46, 0.56)" />
+      </svg>
+    </div>
+
+    <!-- Mid-ground winter pine forest & rolling snow hills -->
+    <div class="px-layer px-svg px-pines-mid" data-depth="0.38">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path d="M0,210 C280,130 560,260 880,175 C1150,105 1310,185 1440,155 L1440,400 L0,400 Z" fill="rgba(22, 54, 56, 0.72)" />
+        <g fill="#122B2F" opacity="0.84">
+          <polygon points="90,170 62,250 118,250" /><polygon points="90,138 68,204 112,204" />
+          <polygon points="168,186 144,258 192,258" /><polygon points="168,158 149,215 187,215" />
+          <polygon points="1385,150 1358,236 1412,236" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Grand Christmas Tree in right background (parallax depth behind QiYu!) -->
+    <div class="px-layer px-svg px-xmas-tree" data-depth="0.28">
+      <svg viewBox="0 0 460 600" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#E9B95B" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#E9B95B" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="treeDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#214E46" />
+            <stop offset="100%" stop-color="#0F2A28" />
+          </linearGradient>
+          <linearGradient id="treeMid" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#285E53" />
+            <stop offset="100%" stop-color="#133330" />
+          </linearGradient>
+        </defs>
+        <!-- Trunk -->
+        <rect x="208" y="492" width="44" height="82" rx="8" fill="#3E281C" />
+        <!-- Tier 4 (Bottom wide boughs) -->
+        <path d="M230,270 L72,504 Q152,526 230,510 Q308,526 388,504 Z" fill="url(#treeDark)" />
+        <path d="M88,494 Q154,514 230,498 Q306,514 372,494" fill="none" stroke="rgba(255,250,240,0.22)" stroke-width="5" stroke-linecap="round" />
+        <!-- Tier 3 -->
+        <path d="M230,200 L102,404 Q166,422 230,410 Q294,422 358,404 Z" fill="url(#treeMid)" />
+        <path d="M116,396 Q172,412 230,400 Q288,412 344,396" fill="none" stroke="rgba(255,250,240,0.26)" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Tier 2 -->
+        <path d="M230,136 L132,308 Q182,324 230,314 Q278,324 328,308 Z" fill="url(#treeDark)" />
+        <path d="M144,300 Q186,314 230,304 Q274,314 316,300" fill="none" stroke="rgba(255,250,240,0.28)" stroke-width="4" stroke-linecap="round" />
+        <!-- Tier 1 (Top crown) -->
+        <path d="M230,78 L162,218 Q196,230 230,222 Q264,230 298,218 Z" fill="url(#treeMid)" />
+        <path d="M174,212 Q202,222 230,214 Q258,222 286,212" fill="none" stroke="rgba(255,250,240,0.32)" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Golden Ribbon Garlands -->
+        <path d="M180,188 Q232,216 284,186" fill="none" stroke="rgba(233,185,91,0.48)" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M150,282 Q232,320 314,274" fill="none" stroke="rgba(233,185,91,0.45)" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M122,374 Q234,422 342,366" fill="none" stroke="rgba(233,185,91,0.42)" stroke-width="3" stroke-linecap="round" />
+        <path d="M96,466 Q234,518 368,456" fill="none" stroke="rgba(233,185,91,0.38)" stroke-width="3" stroke-linecap="round" />
+        <!-- Ornaments & Warm Twinkling Lights -->
+        <g>
+          <circle cx="204" cy="176" r="6" fill="#E25A2B" />
+          <circle cx="256" cy="196" r="5.5" fill="#F4C768" />
+          <circle cx="182" cy="264" r="7" fill="#F4C768" />
+          <circle cx="242" cy="284" r="7.5" fill="#C93A2B" />
+          <circle cx="294" cy="272" r="6" fill="#FFF2C6" />
+          <circle cx="152" cy="358" r="8" fill="#C93A2B" />
+          <circle cx="212" cy="378" r="7" fill="#F4C768" />
+          <circle cx="276" cy="364" r="8" fill="#E25A2B" />
+          <circle cx="322" cy="382" r="6.5" fill="#FFF2C6" />
+          <circle cx="130" cy="456" r="8.5" fill="#F4C768" />
+          <circle cx="196" cy="472" r="8" fill="#C93A2B" />
+          <circle cx="268" cy="462" r="8.5" fill="#F4C768" />
+          <circle cx="334" cy="476" r="8" fill="#C93A2B" />
+          <!-- Soft warm fairy light halos -->
+          <circle cx="230" cy="152" r="14" fill="url(#starGlow)" opacity="0.6" />
+          <circle cx="216" cy="242" r="16" fill="url(#starGlow)" opacity="0.55" />
+          <circle cx="276" cy="316" r="18" fill="url(#starGlow)" opacity="0.55" />
+          <circle cx="176" cy="416" r="18" fill="url(#starGlow)" opacity="0.5" />
+          <circle cx="298" cy="436" r="18" fill="url(#starGlow)" opacity="0.5" />
+        </g>
+        <!-- Glowing Golden Star Crown -->
+        <circle cx="230" cy="68" r="46" fill="url(#starGlow)" />
+        <polygon points="230,42 237,60 256,60 241,71 247,89 230,78 213,89 219,71 204,60 223,60" fill="#FFE69A" />
+      </svg>
+    </div>
+
+    <!-- Foreground warm snowdrift seamlessly transitioning into cream page -->
+    <div class="px-layer px-svg px-snow-near" data-depth="0.54">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path d="M0,126 C320,38 640,166 990,94 C1210,48 1350,98 1440,84 L1440,240 L0,240 Z" fill="#FBF5EA" />
+      </svg>
+    </div>
+
+    <!-- Live gentle drifting snowfall canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="hero-inner" data-depth="0.12">
+      <div>
+        <div class="t46-eyebrow">
+          <img class="t46-logo-img" src="./assets/t46-wordmark-black.png" alt="Table for Six" />
+          <span>· OFFICIAL IP</span>
+        </div>
+        <h1 class="hero-title">
+          奇鱼 QIYU
+          <span>Table for Six 官方吉祥物 · 桌面电子伙伴</span>
+        </h1>
+        <p class="hero-lead">来自 Table for Six 宇宙的六条腿深海原住民——平时在你的电脑桌面上溜达发呆，陪你开会、专注、聊天、摸鱼，偶尔也会把它的深海朋友叫来做客。</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="./downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg" download="奇鱼-macOS-通用版.dmg">下载 macOS 版</a>
+          <a class="btn btn-glass" href="./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe" download="奇鱼-Windows-安装版-x64.exe">下载 Windows 版</a>
+          <a class="btn btn-outline-light" href="#dossier">查看机密档案</a>
+        </div>
+      </div>
+
+      <!-- Open-air Live Interactive Hero QiYu -->
+      <div class="hero-pet-open">
+        <div class="hero-pet-bubble" id="stage-bubble"></div>
+        <canvas id="hero-pet-canvas"></canvas>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#drop">
+      <span>SCROLL</span>
+      <i></i>
+    </a>
+  </section>
+
+  <div class="wrap">
+    <!-- Section 1: Auto-Rotating Event Banner Carousel (Workshop + QiYu Friends) -->
+    <section id="drop" style="padding-top: 40px;">
+      <div class="container">
+        <div class="event-carousel-outer" id="event-carousel">
+          <button class="event-arrow prev" id="event-prev" type="button" aria-label="上一张">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="event-carousel">
+            <div class="event-track" id="event-track">
+              <!-- Slide 1: v1.6.0 Rewards, Daily Shop & SSR Collection -->
+              <div class="event-banner">
+                <div class="event-banner-bg" style="background:linear-gradient(135deg, #2B1B17 0%, #6A2C1D 45%, #D9822B 100%);"></div>
+                <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(24, 16, 13, 0.90) 0%, rgba(44, 24, 16, 0.68) 52%, rgba(82, 42, 18, 0.22) 100%);"></div>
+                <div class="event-banner-content">
+                  <div class="ev-tag" id="banner-tag">MAJOR UPDATE · v1.6.1</div>
+                  <h2 id="banner-title">奇鱼成就礼盒 &amp; T 币每日小卖部重磅上线</h2>
+                  <p id="banner-desc">阶段互动任务解锁整套叠穿装扮；每日木质货架上新丰富美食饮品、500 T币豪赌盲盒、限定发型与 SSR 流动彩虹药水/动态翅膀/新动作；每天下午 13:30 还有神秘小摊限时开张！</p>
+                  <div class="ev-chips" id="banner-chips">
+                    <span class="ev-chip">10 大阶段套装任务</span>
+                    <span class="ev-chip">T 币木质货架小卖部</span>
+                    <span class="ev-chip">500 T币豪赌盲盒</span>
+                    <span class="ev-chip">SSR 彩虹身与翅膀</span>
+                  </div>
+                </div>
+                <div class="event-banner-action">
+                  <a class="btn btn-primary" id="banner-cta" href="#download">立即下载 v1.6.1</a>
+                </div>
+              </div>
+
+              <!-- Slide 2: QiYu Outfit Workshop (Dedicated Atelier Key Art) -->
+              <div class="event-banner">
+                <div class="event-banner-bg workshop-art"></div>
+                <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(24, 18, 15, 0.92) 0%, rgba(34, 24, 19, 0.72) 48%, rgba(44, 26, 18, 0.18) 100%);"></div>
+                <div class="event-banner-content">
+                  <div class="ev-tag">WORKSHOP STUDIO · 服饰工坊</div>
+                  <h2>奇鱼服饰工坊 · 在线画衣服直达桌面衣柜</h2>
+                  <p>自由绘制头饰、面饰、衣服、袜子与手持物，支持直拖美图式贴纸、钢笔闭合填色、柳叶笔与图形旋转，点一下「同步到衣柜」直达本地奇鱼！</p>
+                  <div class="ev-chips">
+                    <span class="ev-chip">奇鱼服饰工坊</span>
+                    <span class="ev-chip">一键同步本地衣柜</span>
+                    <span class="ev-chip">直拖贴纸与柳叶笔</span>
+                    <span class="ev-chip">先试穿再发布</span>
+                  </div>
+                </div>
+                <div class="event-banner-action">
+                  <a class="btn btn-primary" href="#workshop">去奇鱼服饰工坊</a>
+                </div>
+              </div>
+
+              <!-- Slide 2: QiYu Friends & Christmas Drop (Dedicated Friends Key Art!) -->
+              <div class="event-banner">
+                <div class="event-banner-bg"></div>
+                <div class="event-banner-mask"></div>
+                <div class="event-banner-content">
+                  <div class="ev-tag">WINTER SEASON · 隐藏彩蛋</div>
+                  <h2>圣诞限定装扮上新 · 奇遇 Friends 宇宙开启</h2>
+                  <p>圣诞老人全套、圣诞精灵、红鼻子驯鹿三套节日装扮现已上线；同步推出官网隐藏彩蛋「奇遇 Friends」扩展包，解锁干贝、桶苹、乌球、珍石、小盒子 5 位深海小伙伴同屏过圣诞。</p>
+                  <div class="ev-chips">
+                    <span class="ev-chip">圣诞老人全套</span>
+                    <span class="ev-chip">圣诞精灵套</span>
+                    <span class="ev-chip">红鼻子驯鹿套</span>
+                    <span class="ev-chip">奇遇 Friends 隐藏扩展包</span>
+                  </div>
+                </div>
+                <div class="event-banner-action">
+                  <a class="btn btn-primary" href="#friends">解锁隐藏彩蛋</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="event-carousel-dots" id="event-dots">
+              <button class="event-dot active" data-slide="0" type="button" aria-label="v1.6.0 成就与小卖部"></button>
+              <button class="event-dot" data-slide="1" type="button" aria-label="奇鱼服饰工坊"></button>
+              <button class="event-dot" data-slide="2" type="button" aria-label="奇遇 Friends"></button>
+            </div>
+          </div>
+          <button class="event-arrow next" id="event-next" type="button" aria-label="下一张">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Table for Six Official IP Case File (Mugshot + Typewriter Dossier) -->
+    <section id="dossier" class="dossier-section">
+      <div class="container">
+        <div class="kicker">TABLE FOR SIX · ARCHIVE</div>
+        <h2 class="sec-title">奇鱼机密档案</h2>
+        <p class="sec-desc">经 Table for Six 创意部登记在册的桌面原住民卷宗。</p>
+
+        <div class="dossier-folder">
+          <div class="dossier-tab">CASE #T46-20261202 · CONFIDENTIAL</div>
+
+          <!-- Left: Mugshot over P3 WANTED height wall with QiYu holding Table for Six placard -->
+          <div class="mugshot-frame" id="mugshot-frame">
+            <div class="mugshot-tape"></div>
+            <canvas id="mugshot-canvas" width="600" height="800"></canvas>
+            <div class="mugshot-flash" id="mugshot-flash"></div>
+            <div class="mugshot-caption">
+              <span>T46 DEPT · EXHIBIT A</span>
+              <span id="mugshot-mood-label">CASE #006</span>
+            </div>
+            <div class="stamp-red">T46 OFFICIAL IP</div>
+          </div>
+
+          <!-- Right: Typewriter Dossier Details -->
+          <div class="dossier-sheet">
+            <div class="dossier-header">
+              <h2>嫌疑鱼：奇鱼 QIYU</h2>
+              <div class="dossier-meta">STATUS: 在逃摸鱼中</div>
+            </div>
+            <div class="dossier-rows">
+              <div class="d-row">
+                <div class="d-label">所属厂牌</div>
+                <div class="d-val"><span class="d-badge-t46">Table for Six</span> <strong>公司官方 IP 吉祥物</strong>，常驻团队与各位伙伴的电脑桌面。</div>
+              </div>
+              <div class="d-row">
+                <div class="d-label">出生记录</div>
+                <div class="d-val"><strong>2026.12.02</strong> — 2025 年还在鱼卵里，2026 年出生；暂定 12 月为生日月，老被说很二于是干脆定在 12 月 2 日。</div>
+              </div>
+              <div class="d-row">
+                <div class="d-label">体貌特征</div>
+                <div class="d-val"><strong>T 字头 · 6 条腿 · ENTP</strong> — 没有手，必要时抬起两条腿当手；走路六条腿齐甩，摸头会眯眼。</div>
+              </div>
+              <div class="d-row">
+                <div class="d-label">已知嗜好</div>
+                <div class="d-val">重度<strong>旺仔牛奶</strong>爱好者；最好奇但从未吃过的食物是<strong>白菜</strong>；爱喝酒也会体贴照顾不喝酒的朋友。</div>
+              </div>
+              <div class="d-row">
+                <div class="d-label">性格批注</div>
+                <div class="d-val">平时有点贱贱的，但关键时刻非常仗义；<strong>警告：惹毛了会当场喷墨汁。</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Full Feature Matrix (Dark Pine-Gold Luxury Section) -->
+    <section id="features" class="features-band">
+      <div class="container">
+        <div class="kicker">CAPABILITIES</div>
+        <h2 class="sec-title">不只卖萌，更是全能桌面搭子</h2>
+        <p class="sec-desc">从早上的日程提醒、专注番茄钟，到午后的玄学求签、Cozy 音乐与 AI 聊天——奇鱼把实用工具和桌宠乐趣揉在了一起。</p>
+
+        <div class="feat-groups">
+          <!-- Column 1: Productivity -->
+          <div class="feat-col">
+            <div class="feat-col-head">
+              <div class="feat-num">01 / WORKFLOW</div>
+              <h3>效率与工作陪伴</h3>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>飞书日历会议提醒</div>
+              <p>自动同步飞书日程，会前 5 分钟弹窗叫你入会，还能语音播报今明三天安排。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>番茄钟 &amp; 休息提醒</div>
+              <p>内置专注倒计时、久坐提醒与喝水拉伸播报，帮你把工作节奏稳稳拿捏。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>每日 Todo 清单</div>
+              <p>桌面随手记录待办事项，每勾掉一条奇鱼都会开心为你欢呼。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>打字陪伴 &amp; 投喂清理</div>
+              <p>敲键盘时奇鱼跟着哒哒敲打陪跑；不需要的文件直接拖进奇鱼嘴里清理。</p>
+            </div>
+          </div>
+
+          <!-- Column 2: AI & Mysticism -->
+          <div class="feat-col">
+            <div class="feat-col-head">
+              <div class="feat-num">02 / AI &amp; ORACLE</div>
+              <h3>AI 对话与玄学整活</h3>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>AI 智能语音 &amp; 文字对话</div>
+              <p>随时开口聊工作、吐槽或查日程，奇鱼有记忆、有脾气，也能听懂指令直接执行。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>塔罗牌占卜</div>
+              <p>纠结的时候抽一张塔罗牌，奇鱼现场戴上女巫帽为你解牌。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>求签摇签筒 &amp; 答案之书</div>
+              <p>摇一摇赛博签筒求支上上签，或者翻开答案之书听听宇宙的暗示。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>每日运势播报</div>
+              <p>每天开工前先看一眼今日宜忌与幸运提示，开启好心情。</p>
+            </div>
+          </div>
+
+          <!-- Column 3: Cozy & Customization -->
+          <div class="feat-col">
+            <div class="feat-col-head">
+              <div class="feat-num">03 / COZY &amp; PLAY</div>
+              <h3>氛围、小游戏与换装</h3>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>Cozy 氛围背景音乐</div>
+              <p>内置舒缓 Lo-fi、窗外雨声与白噪音，一键切入沉浸式工作状态。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>趣味桌面小游戏</div>
+              <p>大脑放空时直接在桌面和奇鱼玩上一局小游戏换换脑子。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>百变衣橱与节日换装</div>
+              <p>圣诞老人全套、圣诞精灵、红鼻子驯鹿、女巫帽、墨镜等装扮随时换。</p>
+            </div>
+            <div class="feat-item">
+              <div class="feat-item-title"><span class="feat-dot"></span>奇遇 Friends 宇宙</div>
+              <p>解锁官网隐藏扩展包，把 5 位深海小伙伴叫到桌面上一起过节。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: QiYu Friends Universe + Hidden Expansion Pack -->
+    <section id="friends" class="friends-band">
+      <div class="container">
+        <div class="kicker">QIYU UNIVERSE · HIDDEN DLC</div>
+        <h2 class="sec-title">奇遇 Friends — 5 位深海小伙伴</h2>
+        <p class="sec-desc">官网限定隐藏扩展包：点一点和它们打招呼，也可以把乌球当球甩飞；拖进奇鱼嘴里解锁后，还能和奇鱼的圣诞装扮触发专属联动。</p>
+
+        <div class="friends-stage-wrap">
+          <canvas id="friends-stage"></canvas>
+        </div>
+
+        <div class="friends-cards" id="friends-cards"></div>
+
+        <div class="secret-pack-bar">
+          <div>
+            <h4>隐藏彩蛋：奇遇 Friends 扩展包</h4>
+            <p>下载后把 <code>奇遇Friends扩展包.qiyufriends</code> 直接拖进桌面奇鱼嘴里，即可解锁右键二级菜单「呼唤朋友」（全部叫来 / 选名字单独叫来），右键朋友可说「拜拜」。</p>
+          </div>
+          <a class="btn btn-primary" href="./downloads/%E5%A5%87%E9%81%87Friends%E6%89%A9%E5%B1%95%E5%8C%85.qiyufriends" id="btn-dl-friends-pack" download="奇遇Friends扩展包.qiyufriends">下载隐藏扩展包</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Qiyu Outfit Workshop (Community Drawn Outfits + Online Studio) -->
+    <section id="workshop" class="workshop-band">
+      <div class="container">
+        <div class="kicker">QIYU WORKSHOP · COMMUNITY</div>
+        <h2 class="sec-title">奇鱼服饰工坊 — 在线手绘 &amp; 玩家衣橱</h2>
+        <p class="sec-desc">选一个身体部位模型给奇鱼画专属头饰、面饰、衣服、袜子或手持物，点击即可一键同步到本地奇鱼衣柜直接穿！</p>
+
+        <div class="ws-layout">
+          <div class="ws-preview-card">
+            <div class="ws-pet-wrap">
+              <button class="ws-theme-btn" data-ws-theme-toggle type="button" title="切换日/夜背景预览（方便看清白色装扮）" aria-label="切换日夜背景">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <canvas id="ws-pet-canvas"></canvas>
+            </div>
+            <div class="ws-worn-tags" id="ws-worn-tags"></div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button class="btn btn-primary btn-sm" id="ws-open-studio" type="button" style="flex:1;">在线画一件</button>
+              <button class="btn btn-glass btn-sm" id="ws-clear-tryon" type="button">脱光</button>
+            </div>
+            <button class="ws-draft-chip hidden" id="ws-saved-draft-chip" type="button" title="点击继续上次保存的草稿">
+              <img id="ws-saved-draft-img" alt="" />
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;font-weight:800;color:var(--orange);">继续上次草稿</div>
+                <div style="font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="ws-saved-draft-text">头饰</div>
+              </div>
+            </button>
+          </div>
+
+          <div>
+            <div class="ws-bar">
+              <div class="ws-pills" id="ws-slot-filters">
+                <button class="ws-pill active" data-slot="all" type="button">全部</button>
+                <button class="ws-pill" data-slot="head" type="button">头饰</button>
+                <button class="ws-pill" data-slot="face" type="button">面饰</button>
+                <button class="ws-pill" data-slot="clothes" type="button">衣服</button>
+                <button class="ws-pill" data-slot="socks" type="button">袜子</button>
+                <button class="ws-pill" data-slot="hand" type="button">手持物</button>
+                <button class="ws-pill" data-slot="mine" type="button">我的</button>
+              </div>
+              <div class="ws-subbar">
+                <div class="ws-sort-seg" id="ws-sort-tabs">
+                  <button class="ws-sort-tab active" data-sort="hot" type="button">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    <span>按热度</span>
+                  </button>
+                  <button class="ws-sort-tab" data-sort="new" type="button">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                    <span>按时间</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="ws-grid" id="ws-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Workshop Drawing Studio Modal -->
+    <div class="ws-modal-backdrop hidden" id="ws-modal-backdrop">
+      <div class="ws-modal">
+        <div class="ws-modal-head">
+          <h3 id="ws-modal-title" style="text-align:left;">在线给奇鱼画装扮</h3>
+          <button class="ws-close-btn" id="ws-modal-close" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <!-- Step 1: Drawing Canvas View -->
+        <div class="ws-draw-view" id="ws-draw-view">
+          <div class="ws-draft-banner hidden" id="ws-draft-banner">
+            <img id="ws-draft-thumb" alt="" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:12.5px;font-weight:800;">发现上次保存的草稿</div>
+              <div style="font-size:11px;color:var(--ink-soft);" id="ws-draft-meta">头饰</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="ws-draft-resume" type="button" style="padding:5px 11px;font-size:11.5px;">继续画</button>
+            <button class="ws-close-btn" id="ws-draft-new" type="button" title="删除草稿" aria-label="删除草稿" style="font-size:18px;padding:2px 6px;">×</button>
+          </div>
+          <div class="ws-pills" id="ws-studio-slots">
+            <button class="ws-pill active" data-slot="head" type="button">头饰</button>
+            <button class="ws-pill" data-slot="face" type="button">面饰</button>
+            <button class="ws-pill" data-slot="clothes" type="button">衣服</button>
+            <button class="ws-pill" data-slot="socks" type="button">袜子</button>
+            <button class="ws-pill" data-slot="hand" type="button">手持物</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);" id="ws-studio-tip">在虚线框内画头饰，头顶和头部左右两侧都可以画（帽子、发卡、双马尾、耳罩等）</div>
+          <div class="ws-canvas-stage" id="ws-canvas-stage">
+            <button class="ws-theme-btn" data-ws-theme-toggle type="button" title="切换日/夜画布背景（方便看清白色）" aria-label="切换日夜背景">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <canvas id="ws-guide-canvas" width="260" height="200"></canvas>
+            <canvas id="ws-draw-canvas" width="260" height="200"></canvas>
+          </div>
+          <div class="ws-swatches" id="ws-swatches"></div>
+          <div class="ws-tools" id="ws-tools-row" style="flex-wrap:wrap;">
+            <button class="ws-mini-btn ws-icon-btn active" data-tool="brush" type="button" title="画笔" aria-label="画笔"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="willow" type="button" title="柳叶笔（自动套索填色）" aria-label="柳叶笔"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="pen" type="button" title="钢笔闭合填色（可实时换色）" aria-label="钢笔"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="eraser" type="button" title="橡皮" aria-label="橡皮"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="fill" type="button" title="油漆桶填充" aria-label="油漆桶"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="line" type="button" title="直线" aria-label="直线"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="rect" type="button" title="矩形" aria-label="矩形"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" data-tool="circle" type="button" title="圆形" aria-label="圆形"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="8.5"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" id="ws-import-img" type="button" title="导入图片抠图贴图（PNG/套索/去底）" aria-label="导入图片贴图"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+            <label class="ws-wheel" title="色轮取色">
+              <input type="color" id="ws-color-picker" value="#E25A2B" />
+              <span class="ws-wheel-dot" id="ws-wheel-dot" style="background:#E25A2B;"></span>
+            </label>
+            <button class="ws-mini-btn ws-icon-btn" id="ws-undo" type="button" title="撤销" aria-label="撤销"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+            <button class="ws-mini-btn ws-icon-btn" id="ws-clear" type="button" title="清空" aria-label="清空"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+          </div>
+          <div class="ws-tools" style="gap:8px;">
+            <span style="font-size:11.5px;color:var(--ink-soft);">笔刷粗细</span>
+            <input type="range" id="ws-brush-size" min="2" max="24" value="8" style="flex:1;" />
+          </div>
+          <div class="ws-inputs">
+            <div class="ws-field">
+              <label for="ws-name">装扮名称</label>
+              <input type="text" id="ws-name" placeholder="如：小熊发箍" maxlength="18" />
+            </div>
+            <div class="ws-field" style="max-width:136px;">
+              <label for="ws-author">作者署名</label>
+              <input type="text" id="ws-author" placeholder="你的昵称" maxlength="14" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:2px;">
+            <button class="btn btn-glass btn-sm" id="ws-save-draft" type="button">保存草稿</button>
+            <button class="btn btn-glass btn-sm" id="ws-download-only" type="button">同步到衣柜</button>
+            <button class="btn btn-primary btn-sm" id="ws-tryon-btn" type="button" style="flex:1;">试穿</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Live Try-On View (Try on before publishing!) -->
+        <div class="ws-tryon-view hidden" id="ws-tryon-view">
+          <div class="ws-tryon-stage" id="ws-tryon-stage" title="点一下奇鱼看动态效果">
+            <button class="ws-theme-btn" data-ws-theme-toggle type="button" title="切换日/夜背景预览" aria-label="切换日夜背景">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <canvas id="ws-tryon-canvas"></canvas>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);text-align:center;" id="ws-tryon-caption">点一下奇鱼看看动态效果，满意后点「发布到工坊」分享给大家～</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-glass btn-sm" id="ws-back-to-draw" type="button">继续修改</button>
+            <button class="btn btn-glass btn-sm" id="ws-tryon-export" type="button">同步到衣柜</button>
+            <button class="btn btn-primary btn-sm" id="ws-upload-submit" type="button" style="flex:1;">发布到工坊</button>
+          </div>
+        </div>
+
+        <!-- In-Modal Unsaved Changes Confirmation -->
+        <div class="ws-unsaved-mask hidden" id="ws-unsaved-mask">
+          <div class="ws-unsaved-box">
+            <div style="font-size:15px;font-weight:900;">画作尚未保存</div>
+            <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.5;">直接关闭会丢失当前未保存的内容，需要先存为草稿吗？</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button class="btn btn-primary btn-sm" id="ws-unsaved-save" type="button">保存草稿并关闭</button>
+              <div style="display:flex;gap:7px;">
+                <button class="btn btn-glass btn-sm" id="ws-unsaved-cancel" type="button" style="flex:1;">继续画</button>
+                <button class="btn btn-glass btn-sm" id="ws-unsaved-discard" type="button" style="flex:1;color:#D93829;">确认关闭</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-toast" id="ws-toast"></div>
+    <!-- In-Page Delete Confirmation Modal (never blocked by browser confirm!) -->
+    <div class="ws-modal-backdrop hidden" id="ws-del-backdrop">
+      <div class="ws-unsaved-box">
+        <div style="font-size:15.5px;font-weight:900;">删除装扮</div>
+        <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.55;" id="ws-del-msg">确定删除这件装扮吗？删除后将从服饰工坊移除。</div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn btn-glass btn-sm" id="ws-del-cancel" type="button" style="flex:1;">取消</button>
+          <button class="btn btn-primary btn-sm" id="ws-del-confirm" type="button" style="flex:1;background:#D93829;border-color:#D93829;">确认删除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Downloads + Install & Grokbot Guide -->
+    <section id="download">
+      <div class="container">
+        <div class="kicker">DOWNLOAD</div>
+        <h2 class="sec-title">下载最新版 &amp; 安装指南</h2>
+        <p class="sec-desc">安装一次即可，后续有新版本奇鱼会自动询问更新，点一下就能一键升级。</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div>
+              <div class="kicker">MACOS 11+ · APPLE SILICON &amp; INTEL</div>
+              <h3>macOS 通用版</h3>
+              <p>支持 Apple Silicon 与 Intel，自带自动更新与菜单栏开机自启。</p>
+            </div>
+            <div class="dl-btns">
+              <a class="btn btn-primary" href="./downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg" download="奇鱼-macOS-通用版.dmg">下载 .dmg（推荐）</a>
+              <a class="btn btn-glass" href="./downloads/qiyu-mac-update.zip" download="奇鱼-macOS.zip">下载 .zip 压缩包</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="kicker">WINDOWS 10 / 11 · X64</div>
+              <h3>Windows 版</h3>
+              <p>支持 Windows 10 / 11，推荐下载安装版，后续新版本一键自动升级。</p>
+            </div>
+            <div class="dl-btns">
+              <a class="btn btn-primary" href="./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe" download="奇鱼-Windows-安装版-x64.exe">下载安装版 .exe（推荐）</a>
+              <a class="btn btn-glass" href="./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%85%8D%E5%AE%89%E8%A3%85%E7%89%88-x64.zip" download="奇鱼-Windows-免安装版-x64.zip">下载免安装版 .zip</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="kicker">MACOS 风险提示</div>
+            <h4>提示“无法验证开发者 / 打不开”</h4>
+            <ol class="guide-steps">
+              <li>拖进「应用程序」后，若双击打不开，<strong>在访达（Finder）里右键「奇鱼」→ 点「打开」</strong>即可直接放行。</li>
+              <li>如仍被拦截，去<strong>系统设置 → 隐私与安全性</strong>底部点<strong>仍要打开</strong>。</li>
+              <li>或在「终端」粘贴下方命令一键放行：</li>
+            </ol>
+            <div class="cmd-box">
+              <code id="mac-cmd">xattr -cr /Applications/奇鱼.app &amp;&amp; open /Applications/奇鱼.app</code>
+              <button class="copy-btn" data-copy="mac-cmd">复制</button>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="kicker">WINDOWS 拦截提示</div>
+            <h4>遇到 SmartScreen 蓝屏提示</h4>
+            <ol class="guide-steps">
+              <li>点左侧<strong>「更多信息」</strong> → 点<strong>「仍要运行」</strong>即可安装。</li>
+              <li>如杀毒软件误报，添加信任放行即可。</li>
+              <li>免安装 <code>.zip</code> 解压后直接双击运行。</li>
+            </ol>
+          </div>
+
+          <div class="guide-card">
+            <div class="kicker">GROKBOT 协助安装</div>
+            <h4>遇到权限问题？直接问 Grokbot</h4>
+            <ol class="guide-steps">
+              <li>复制下方提示词发给 <strong>Grokbot</strong>，附上你的系统提示截图即可一步步带你放行。</li>
+            </ol>
+            <div class="cmd-box">
+              <code id="grok-prompt">帮我安装奇鱼桌面宠物（官网 https://qiyu.bugevil.asia），这是我遇到的系统安全提示，请教我一步步放行并启动。</code>
+              <button class="copy-btn" data-copy="grok-prompt">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Version History Archive -->
+    <section id="changelog" style="padding-top: 8px;">
+      <div class="container">
+        <div class="kicker">RELEASES</div>
+        <h2 class="sec-title">版本更新日志</h2>
+        <div class="changelog-list" id="changelog-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <img src="./assets/t46-wordmark-black.png" alt="Table for Six" />
+        <span>© 2026 · 奇鱼 QIYU 官方 IP 主页 · qiyu.bugevil.asia</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./qiyu-engine.js?v=1.6.1"></script>
+  <script src="./qiyu-friends.js?v=1.6.1"></script>
+  <script src="./qiyu-studio.js?v=1.6.2"></script>
+  <script>
+    const dlFriendsBtn = document.getElementById('btn-dl-friends-pack');
+    if (dlFriendsBtn) dlFriendsBtn.href = './downloads/' + encodeURIComponent('奇遇Friends扩展包.qiyufriends');
+
+    // ============================================================
+    // 1. MULTI-LAYER PARALLAX SCROLL + GENTLE CHRISTMAS SNOWFALL
+    // ============================================================
+    const pxNodes = [...document.querySelectorAll('[data-depth]')];
+    let pxTicking = false;
+    function updateParallax() {
+      const y = window.scrollY || 0;
+      if (y < window.innerHeight * 1.4) {
+        pxNodes.forEach((el) => {
+          const depth = parseFloat(el.dataset.depth) || 0;
+          el.style.transform = `translate3d(0, ${(y * depth).toFixed(1)}px, 0)`;
+        });
+      }
+      pxTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!pxTicking) { pxTicking = true; requestAnimationFrame(updateParallax); }
+    }, { passive: true });
+
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 1200, H = 800, windX = 0;
+      const flakes = [];
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W);
+        canvas.height = Math.round(H);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        windX = ((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * 28;
+      }, { passive: true });
+
+      for (let i = 0; i < 68; i++) {
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1.2 + Math.random() * 2.8,
+          vy: 16 + Math.random() * 26,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.55,
+        });
+      }
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        ctx.clearRect(0, 0, W, H);
+        flakes.forEach((f) => {
+          f.sway += dt * 1.4;
+          f.x += (Math.sin(f.sway) * 14 + windX * (f.r / 3.5)) * dt;
+          f.y += f.vy * dt;
+          if (f.y > H + 10) { f.y = -8; f.x = Math.random() * W; }
+          if (f.x < -10) f.x = W + 10;
+          if (f.x > W + 10) f.x = -10;
+          ctx.fillStyle = `rgba(255, 252, 245, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // ============================================================
+    // 2. LIVE INTERACTIVE HERO QIYU (EYE TRACKING + STROLLING + CLICK ACTIONS)
+    // ============================================================
+    (function initHeroPet() {
+      const canvas = document.getElementById('hero-pet-canvas');
+      const bubble = document.getElementById('stage-bubble');
+      if (!canvas || typeof QiYuPet === 'undefined') return;
+      let bubbleTimer = null;
+      const showBubble = (t) => {
+        if (!bubble) return;
+        bubble.textContent = t;
+        bubble.classList.add('show');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 3200);
+      };
+
+      let clickActionIdx = 0;
+      const clickActions = [
+        { mode: 'dance', msg: '圣诞夜扭扭舞走起！六条腿根本停不下来～' },
+        { mode: 'wangzai', msg: '吨吨吨，先干一罐旺仔牛奶再说！' },
+        { mode: 'stretch', msg: '伸个大懒腰——Table for Six 摸鱼时间到！' },
+        { mode: 'happy', msg: '嘿嘿，快把我接回你的电脑桌面嘛！' },
+      ];
+
+      const pet = new QiYuPet(canvas, {
+        onClickPet: () => {
+          const act = clickActions[clickActionIdx % clickActions.length];
+          clickActionIdx++;
+          pet.setMode(act.mode);
+          pet.jiggle(0.24);
+          showBubble(act.msg);
+        },
+        onHeadPat: () => {
+          pet.jiggle(0.16);
+          showBubble('呜呜好舒服，再摸两下头嘛～');
+        },
+      });
+      pet.sound.enabled = false;
+      pet.setPatrolMode('bottom'); // Allow gentle lively strolling along the snowy hero!
+      Object.keys(pet.accessories).forEach((k) => { pet.accessories[k] = false; });
+
+      function fit() {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(280, Math.round(r.width * dpr));
+        canvas.height = Math.max(260, Math.round(r.height * dpr));
+        pet.width = r.width;
+        pet.height = r.height;
+        pet.dpr = dpr;
+        pet.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pet.setScale(1.02);
+        pet.x = r.width * 0.5;
+        pet.y = r.height - 26;
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      // Full-page cursor eye-tracking mapped accurately into QiYu's canvas coordinates!
+      let lastPatX = null, patAccum = 0, lastPatAt = 0;
+      window.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.clientX - r.left;
+        const cy = e.clientY - r.top;
+        pet.mouseX = cx;
+        pet.mouseY = cy;
+
+        // Detect gentle head-patting right on QiYu's T-head!
+        const headCenterY = pet.y - 190;
+        if (Math.abs(cx - pet.x) < 95 && Math.abs(cy - headCenterY) < 62) {
+          if (lastPatX !== null) patAccum += Math.abs(cx - lastPatX);
+          lastPatX = cx;
+          if (patAccum > 140 && performance.now() - lastPatAt > 2400) {
+            patAccum = 0;
+            lastPatAt = performance.now();
+            pet.jiggle(0.18);
+            pet.setMode('happy');
+            showBubble('呜呜好舒服，再摸两下头嘛～');
+          }
+        } else {
+          lastPatX = null;
+          patAccum = 0;
+        }
+      }, { passive: true });
+
+      // Direct canvas-local click + drag handler so users can BOTH click AND drag/toss QiYu inside the Hero stage!
+      let heroDrag = false;
+      let dragGrabX = 0, dragGrabY = 0;
+      let dragStartX = 0, dragStartY = 0;
+      let dragMoved = false;
+      let dragHist = [];
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.clientX - r.left;
+        const cy = e.clientY - r.top;
+        if (Math.abs(cx - pet.x) < 115 && cy > pet.y - 270 && cy < pet.y + 30) {
+          heroDrag = true;
+          dragMoved = false;
+          dragStartX = cx;
+          dragStartY = cy;
+          dragGrabX = cx - pet.x;
+          dragGrabY = cy - pet.y;
+          dragHist = [{ x: cx, y: cy, t: performance.now() }];
+          pet.isDragging = true;
+          pet.isAirborne = false;
+          pet.vx = 0;
+          pet.vy = 0;
+          canvas.style.cursor = 'grabbing';
+          try { canvas.setPointerCapture(e.pointerId); } catch {}
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!heroDrag) return;
+        const r = canvas.getBoundingClientRect();
+        const cx = e.clientX - r.left;
+        const cy = e.clientY - r.top;
+        if (!dragMoved && Math.hypot(cx - dragStartX, cy - dragStartY) > 8) {
+          dragMoved = true;
+          showBubble('哎呀别拎太高，我六条腿都悬空啦！');
+        }
+        if (dragMoved) {
+          pet.x = Math.max(82, Math.min(pet.width - 82, cx - dragGrabX));
+          pet.y = Math.max(185, Math.min(pet.height - 22, cy - dragGrabY));
+          dragHist.push({ x: cx, y: cy, t: performance.now() });
+          if (dragHist.length > 6) dragHist.shift();
+        }
+      });
+
+      function endHeroDrag(e) {
+        if (!heroDrag) return;
+        heroDrag = false;
+        pet.isDragging = false;
+        canvas.style.cursor = 'grab';
+        try { canvas.releasePointerCapture(e.pointerId); } catch {}
+        if (!dragMoved) {
+          const act = clickActions[clickActionIdx % clickActions.length];
+          clickActionIdx++;
+          pet.setMode(act.mode);
+          pet.jiggle(0.24);
+          showBubble(act.msg);
+        } else {
+          if (dragHist.length >= 2) {
+            const dt = Math.max(0.016, (dragHist[dragHist.length - 1].t - dragHist[0].t) / 1000);
+            pet.vx = Math.max(-520, Math.min(520, (dragHist[dragHist.length - 1].x - dragHist[0].x) / dt));
+            pet.vy = Math.max(-420, Math.min(280, (dragHist[dragHist.length - 1].y - dragHist[0].y) / dt));
+          }
+          pet.isAirborne = true;
+          pet.jiggle(0.22);
+        }
+      }
+      canvas.addEventListener('pointerup', endHeroDrag);
+      canvas.addEventListener('pointercancel', endHeroDrag);
+
+      // Gentle autonomous mini-stroll within the hero stage
+      let strollTimer = 2.8;
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        // Never crawl into a cardboard box or lie flat on the hero!
+        if (pet.mode === 'box' || pet.mode === 'lie' || pet.mode === 'sleep' || pet.mode === 'cry') {
+          pet.setMode('normal');
+        }
+        // Keep QiYu comfortably inside the open snow stage while strolling
+        const margin = Math.max(95, pet.width * 0.22);
+        if (pet.x < margin) { pet.x = margin; pet.walkDir = 1; }
+        if (pet.x > pet.width - margin) { pet.x = pet.width - margin; pet.walkDir = -1; }
+
+        strollTimer -= dt;
+        if (strollTimer <= 0 && !pet.isDragging) {
+          strollTimer = 3.2 + Math.random() * 3.4;
+          if (pet.mode === 'normal' || pet.mode === 'idle') {
+            pet.walkDir = pet.x > pet.width * 0.55 ? -1 : (pet.x < pet.width * 0.45 ? 1 : (Math.random() < 0.5 ? -1 : 1));
+            pet.setMode('walk');
+          } else if (pet.mode === 'walk') {
+            pet.setMode('normal');
+          }
+        }
+
+        pet.update(dt);
+        pet.render();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // ============================================================
+    // 3. INTERACTIVE POLICE MUGSHOT (P3 WALL + TABLE FOR SIX PLACARD)
+    // ============================================================
+    (function initMugshot() {
+      const canvas = document.getElementById('mugshot-canvas');
+      const frameEl = document.getElementById('mugshot-frame');
+      const flashEl = document.getElementById('mugshot-flash');
+      const moodLabel = document.getElementById('mugshot-mood-label');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const bgImg = new Image();
+      let bgReady = false;
+      bgImg.onload = () => { bgReady = true; drawMugshot(); };
+      bgImg.src = './assets/mugshot-bg.jpg';
+
+      const t46LogoImg = new Image();
+      let logoReady = false;
+      t46LogoImg.onload = () => { logoReady = true; drawMugshot(); };
+      t46LogoImg.src = './assets/t46-wordmark-black.png';
+
+      const moods = [
+        { id: 'skeptical', label: 'MOOD: 不服气', crime: '偷喝旺仔牛奶' },
+        { id: 'blep', label: 'MOOD: 略略略', crime: '上班带头摸鱼' },
+        { id: 'deadpan', label: 'MOOD: 毫无悔意', crime: '威胁喷墨汁' },
+      ];
+      let moodIdx = 0;
+
+      function drawQiYuSilhouette(c, ox, oy, sc, isShadow, mood) {
+        c.save();
+        c.translate(ox, oy);
+        c.scale(sc, sc);
+
+        const bodyColor = isShadow ? 'rgba(22, 18, 16, 0.32)' : '#E25A2B';
+        c.fillStyle = bodyColor;
+
+        // 1. Sleek narrow vertical torso/neck (authentic T-shape silhouette!)
+        c.beginPath();
+        c.roundRect(-34, -52, 68, 174, 18);
+        c.fill();
+
+        // 2. Iconic wide, sleek, flat-topped T-head (matches qiyu-engine.js & original art!)
+        c.beginPath();
+        c.roundRect(-86, -124, 172, 78, [22, 22, 24, 24]);
+        c.fill();
+
+        // Subtle neck junction fillet so T-head flows smoothly into narrow torso
+        c.beginPath();
+        c.moveTo(-46, -48);
+        c.quadraticCurveTo(-34, -46, -34, -30);
+        c.lineTo(34, -30);
+        c.quadraticCurveTo(34, -46, 46, -48);
+        c.closePath();
+        c.fill();
+
+        // 3. 4 smooth, uniform rounded-cap orange legs peeking below the mugshot board (2 other legs hold the board = 6 legs total!)
+        c.strokeStyle = bodyColor;
+        c.lineWidth = 11.5;
+        c.lineCap = 'round';
+        const legSpecs = [
+          { x: -24, bend: -4, end: -27 },
+          { x: -8, bend: -1.5, end: -9 },
+          { x: 8, bend: 1.5, end: 9 },
+          { x: 24, bend: 4, end: 27 },
+        ];
+        legSpecs.forEach((leg) => {
+          c.beginPath();
+          c.moveTo(leg.x, 106);
+          c.quadraticCurveTo(leg.x + leg.bend, 144, leg.end, 174);
+          c.stroke();
+        });
+
+        // 4. Two slender tentacles reaching out from torso sides to hold the placard!
+        c.strokeStyle = bodyColor;
+        c.lineWidth = 10.5;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(-32, 18);
+        c.quadraticCurveTo(-96, 20, -104, 52);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(32, 18);
+        c.quadraticCurveTo(96, 20, 104, 46);
+        c.stroke();
+
+        if (!isShadow) {
+          // Tall vertical connected white eyes (authentic QiYu proportions!)
+          const eyeY = -85;
+          c.fillStyle = '#FFFFFF';
+          c.beginPath();
+          c.ellipse(-13.5, eyeY, 15.5, 21.5, -0.06, 0, Math.PI * 2);
+          c.ellipse(13.5, eyeY, 15.5, 21.5, 0.06, 0, Math.PI * 2);
+          c.fill();
+
+          // Tall narrow black pupils
+          c.fillStyle = '#1E1916';
+          const px = mood.id === 'skeptical' ? 3.5 : 0;
+          c.beginPath();
+          c.ellipse(-11.5 + px, eyeY + 1.5, 4.6, 8.2, 0, 0, Math.PI * 2);
+          c.ellipse(15.5 + px, eyeY + 1.5, 4.6, 8.2, 0, 0, Math.PI * 2);
+          c.fill();
+
+          // Crisp catchlights
+          c.fillStyle = '#FFFFFF';
+          c.beginPath();
+          c.arc(-13 + px, eyeY - 2.5, 1.8, 0, Math.PI * 2);
+          c.arc(14 + px, eyeY - 2.5, 1.8, 0, Math.PI * 2);
+          c.fill();
+
+          // Expressive eyelids for mugshot moods
+          c.fillStyle = '#E25A2B';
+          if (mood.id === 'skeptical') {
+            c.beginPath();
+            c.rect(-34, eyeY - 24, 34, 19);
+            c.fill();
+            c.beginPath();
+            c.moveTo(0, eyeY - 24); c.lineTo(34, eyeY - 24); c.lineTo(34, eyeY - 7); c.lineTo(0, eyeY - 14); c.closePath();
+            c.fill();
+          } else if (mood.id === 'deadpan') {
+            c.beginPath();
+            c.rect(-34, eyeY - 24, 68, 20);
+            c.fill();
+          }
+
+          // Signature QiYu pale-cream oval mouth rim + dark mouth slit right below head bar!
+          const mouthY = -43;
+          c.fillStyle = '#FFF5E6';
+          c.beginPath();
+          c.ellipse(0, mouthY, 21, 9.5, 0, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = '#241B17';
+          if (mood.id === 'blep') {
+            c.beginPath();
+            c.roundRect(-13, mouthY - 3.2, 26, 6.4, 3.2);
+            c.fill();
+            // Cute pink tongue blep
+            c.fillStyle = '#F28B82';
+            c.beginPath();
+            c.roundRect(-6.2, mouthY + 0.5, 12.4, 12, [0, 0, 6.2, 6.2]);
+            c.fill();
+          } else {
+            c.beginPath();
+            c.roundRect(-13, mouthY - 3.2, 26, 6.4, 3.2);
+            c.fill();
+          }
+        }
+
+        // Classic Mugshot Placard held up by QiYu's 2 tentacles!
+        c.save();
+        c.translate(0, 56);
+        c.rotate(-0.04);
+
+        if (isShadow) {
+          c.fillStyle = 'rgba(22, 18, 16, 0.28)';
+          c.beginPath();
+          c.roundRect(-108, -56, 216, 124, 6);
+          c.fill();
+        } else {
+          // Outer white border + deep slate mugshot board
+          c.fillStyle = '#191B1D';
+          c.strokeStyle = '#F8F5EE';
+          c.lineWidth = 5.5;
+          c.beginPath();
+          c.roundRect(-108, -56, 216, 124, 6);
+          c.fill();
+          c.stroke();
+
+          // Horizontal divider rules
+          c.fillStyle = 'rgba(248, 245, 238, 0.90)';
+          c.fillRect(-101, -12, 202, 3.5);
+          c.fillRect(-101, 26, 202, 2);
+
+          // Pure crisp white Table for Six horizontal wordmark logo with generous even top/bottom padding!
+          if (logoReady) {
+            c.save();
+            c.filter = 'brightness(0) invert(1)';
+            c.drawImage(t46LogoImg, -52, -46.5, 104, 31);
+            c.restore();
+          } else {
+            c.fillStyle = '#FFFFFF';
+            c.font = '900 17px -apple-system, BlinkMacSystemFont, sans-serif';
+            c.textAlign = 'center';
+            c.fillText('TABLE FOR SIX', 0, -27);
+          }
+
+          // Suspect ID
+          c.fillStyle = '#FFFFFF';
+          c.font = '800 21px ui-monospace, SFMono-Regular, Menlo, monospace';
+          c.textAlign = 'center';
+          c.fillText('QIYU  #006', 0, 15);
+
+          // Crime line
+          c.fillStyle = 'rgba(255, 250, 240, 0.86)';
+          c.font = '700 13px "PingFang SC", sans-serif';
+          c.fillText('CASE: ' + mood.crime, 0, 50);
+
+          // QiYu's 2 orange tentacle tips gripping the placard edges cleanly
+          c.fillStyle = '#E25A2B';
+          c.beginPath();
+          c.ellipse(-104, -4, 11, 7.5, 0.15, 0, Math.PI * 2);
+          c.fill();
+          c.beginPath();
+          c.ellipse(104, -4, 11, 7.5, -0.15, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+        c.restore();
+      }
+
+      function drawMugshot() {
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. P3 WANTED height-chart wall background
+        if (bgReady) {
+          const scale = Math.max(W / bgImg.width, H / bgImg.height);
+          const dw = bgImg.width * scale, dh = bgImg.height * scale;
+          ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        } else {
+          ctx.fillStyle = '#EFECE6';
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Subtle cool police-lamp vignette
+        const vig = ctx.createRadialGradient(W * 0.45, H * 0.42, W * 0.12, W * 0.5, H * 0.5, W * 0.78);
+        vig.addColorStop(0, 'rgba(255,255,255,0.06)');
+        vig.addColorStop(1, 'rgba(24,22,20,0.30)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+
+        const mood = moods[moodIdx];
+        // 2. Hard flash wall shadow behind QiYu (just like P4!)
+        ctx.save();
+        ctx.filter = 'blur(4px)';
+        drawQiYuSilhouette(ctx, W * 0.5 + 24, H * 0.62 - 6, 1.52, true, mood);
+        ctx.restore();
+
+        // 3. QiYu standing in front of height wall holding Table for Six placard
+        drawQiYuSilhouette(ctx, W * 0.5, H * 0.62, 1.52, false, mood);
+
+        if (moodLabel) moodLabel.textContent = mood.label;
+      }
+
+      drawMugshot();
+      if (frameEl) {
+        frameEl.addEventListener('click', () => {
+          moodIdx = (moodIdx + 1) % moods.length;
+          if (flashEl) {
+            flashEl.classList.add('pop');
+            requestAnimationFrame(() => {
+              drawMugshot();
+              setTimeout(() => flashEl.classList.remove('pop'), 30);
+            });
+          } else {
+            drawMugshot();
+          }
+        });
+      }
+    })();
+
+    // ============================================================
+    // 4. INTERACTIVE QIYU FRIENDS SHOWCASE (PURE ORIGINAL LOOK)
+    // ============================================================
+    (function initFriendsShowcase() {
+      const canvas = document.getElementById('friends-stage');
+      if (!canvas || typeof QiYuFriend === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const types = ['ganbei', 'tongping', 'wuqiu', 'zhenshi', 'xiaohezi'];
+      let friends = [];
+      let W = 900, H = 310, floorY = 264;
+
+      function fit() {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = r.width; H = r.height; floorY = H - 44;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!friends.length) {
+          const step = W / 6;
+          friends = types.map((t, i) => {
+            const f = new QiYuFriend(t, step * (i + 1), floorY, 1.05);
+            if (t === 'xiaohezi') { f.state = 'special'; f.stateTimer = 4.2; }
+            return f;
+          });
+        }
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      const cardsEl = document.getElementById('friends-cards');
+      types.forEach((t, idx) => {
+        const m = QiYuFriend.META[t];
+        const d = document.createElement('div');
+        d.className = 'f-card';
+        d.innerHTML = `<div class="f-name">${m.name}</div><div class="f-tag">${m.tag}</div><div class="f-desc">${m.desc}</div>`;
+        d.addEventListener('click', () => friends[idx] && friends[idx].poke());
+        cardsEl.appendChild(d);
+      });
+
+      let dragF = null, startPt = null;
+      canvas.addEventListener('pointerdown', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        for (let i = friends.length - 1; i >= 0; i--) {
+          if (friends[i].hitTest(px, py)) {
+            dragF = friends[i];
+            dragF.isDragging = true;
+            dragF.isAirborne = false;
+            dragF.dragGrabX = px - dragF.x;
+            dragF.dragGrabY = py - dragF.y;
+            dragF.pointerHist = [{ x: px, y: py, t: performance.now() }];
+            startPt = { x: px, y: py };
+            canvas.setPointerCapture(e.pointerId);
+            break;
+          }
+        }
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragF) return;
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        dragF.x = Math.max(40, Math.min(W - 40, px - dragF.dragGrabX));
+        dragF.y = Math.max(70, Math.min(floorY, py - dragF.dragGrabY));
+        dragF.pointerHist.push({ x: px, y: py, t: performance.now() });
+        if (dragF.pointerHist.length > 6) dragF.pointerHist.shift();
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (!dragF) return;
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        const moved = startPt ? Math.hypot(px - startPt.x, py - startPt.y) : 0;
+        dragF.isDragging = false;
+        if (moved < 6) {
+          dragF.poke();
+        } else {
+          const h = dragF.pointerHist;
+          if (h.length >= 2) {
+            const dt = Math.max(0.016, (h[h.length - 1].t - h[0].t) / 1000);
+            dragF.vx = Math.max(-760, Math.min(760, (h[h.length - 1].x - h[0].x) / dt));
+            dragF.vy = Math.max(-640, Math.min(400, (h[h.length - 1].y - h[0].y) / dt));
+          }
+          dragF.isAirborne = true;
+        }
+        dragF = null;
+      });
+
+      let last = performance.now();
+      let beachTime = 0;
+      function drawBeachScene(t) {
+        // 1. Sunny coastal sky
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+        skyGrad.addColorStop(0, '#A8E0F0');
+        skyGrad.addColorStop(1, '#E2F6FA');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H * 0.50);
+
+        // Soft warm sun glow & wispy clouds
+        const sunGrad = ctx.createRadialGradient(W * 0.82, H * 0.16, 4, W * 0.82, H * 0.16, 86);
+        sunGrad.addColorStop(0, 'rgba(255, 250, 224, 0.92)');
+        sunGrad.addColorStop(0.5, 'rgba(255, 240, 195, 0.34)');
+        sunGrad.addColorStop(1, 'rgba(255, 240, 195, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, W, H * 0.50);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.22 + Math.sin(t * 0.15) * 12, H * 0.17, 52, 13, 0, 0, Math.PI * 2);
+        ctx.ellipse(W * 0.62 + Math.cos(t * 0.12) * 10, H * 0.13, 42, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Turquoise ocean horizon (extends lower so GanBei & friends pop brightly against sea + toasted sand!)
+        const seaTop = H * 0.34;
+        const seaGrad = ctx.createLinearGradient(0, seaTop, 0, H * 0.76);
+        seaGrad.addColorStop(0, '#2F95B4');
+        seaGrad.addColorStop(0.55, '#4DB5CC');
+        seaGrad.addColorStop(1, '#79D1DC');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, seaTop, W, H * 0.44);
+
+        // Gentle sunlit water sparkles
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+        for (let i = 0; i < 14; i++) {
+          const sx = ((i * 89 + t * 10) % (W + 40)) - 20;
+          const sy = seaTop + 12 + (i % 4) * 16;
+          ctx.beginPath();
+          ctx.roundRect(sx, sy, 14 + (i % 3) * 6, 2.2, 1.1);
+          ctx.fill();
+        }
+
+        // 3. Rich warm toasted beach sand (higher contrast so cream-yellow GanBei pops crisply!)
+        const sandY = H * 0.72;
+        const sandGrad = ctx.createLinearGradient(0, sandY, 0, H);
+        sandGrad.addColorStop(0, '#D4A574');
+        sandGrad.addColorStop(0.28, '#E0B587');
+        sandGrad.addColorStop(1, '#D1A06F');
+        ctx.fillStyle = sandGrad;
+        ctx.fillRect(0, sandY, W, H - sandY);
+
+        // 4. Gently rolling animated ocean wave & foamy white surf lapping onto the beach!
+        const ebb = Math.sin(t * 1.15) * 8;
+        const waveBaseY = H * 0.74 + ebb;
+
+        // Wet sand sheen right behind surf (extends past W so right edge never gaps!)
+        ctx.fillStyle = 'rgba(128, 86, 44, 0.20)';
+        ctx.beginPath();
+        ctx.moveTo(0, sandY);
+        for (let x = 0; x <= W + 24; x += 16) {
+          const wy = waveBaseY + 10 + Math.sin(x * 0.014 + t * 1.4) * 4.5;
+          ctx.lineTo(x, wy);
+        }
+        ctx.lineTo(W + 24, sandY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Translucent shallow turquoise wave tongue
+        ctx.fillStyle = 'rgba(104, 202, 216, 0.80)';
+        ctx.beginPath();
+        ctx.moveTo(0, seaTop + 42);
+        for (let x = 0; x <= W + 24; x += 16) {
+          const wy = waveBaseY + Math.sin(x * 0.016 + t * 1.6) * 5 + Math.cos(x * 0.008 - t * 0.9) * 2.8;
+          ctx.lineTo(x, wy);
+        }
+        ctx.lineTo(W + 24, seaTop + 42);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crisp frothy white sea foam edge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.90)';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let x = 0; x <= W + 24; x += 16) {
+          const wy = waveBaseY + Math.sin(x * 0.016 + t * 1.6) * 5 + Math.cos(x * 0.008 - t * 0.9) * 2.8;
+          if (x === 0) ctx.moveTo(x, wy);
+          else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+
+        // Subtle sand speckles
+        ctx.fillStyle = 'rgba(146, 98, 52, 0.26)';
+        for (let i = 0; i < 18; i++) {
+          ctx.beginPath();
+          ctx.arc((i * 73 + 29) % W, H * 0.80 + ((i * 37) % Math.max(10, H * 0.18)), 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        beachTime += dt;
+        ctx.clearRect(0, 0, W, H);
+        drawBeachScene(beachTime);
+        friends.forEach((f) => {
+          f.update(dt, W, H, floorY);
+          f.render(ctx, 'none', floorY);
+        });
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // 5. Copy buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        const prev = btn.textContent;
+        navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = prev; }, 1500);
+        }).catch(() => {});
+      });
+    });
+
+    // 5.5 Event Banner True Infinite One-Direction Auto-Rotating Carousel
+    (function initEventCarousel() {
+      const wrap = document.getElementById('event-carousel');
+      const track = document.getElementById('event-track');
+      const dots = [...document.querySelectorAll('#event-dots .event-dot')];
+      const prevBtn = document.getElementById('event-prev');
+      const nextBtn = document.getElementById('event-next');
+      if (!wrap || !track || dots.length < 2) return;
+
+      const origSlides = [...track.children];
+      const total = origSlides.length;
+      const cloneFirst = origSlides[0].cloneNode(true);
+      const cloneLast = origSlides[total - 1].cloneNode(true);
+      // Remove duplicate IDs on clones so version.json hydration targets only the real slide 0
+      cloneFirst.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      cloneLast.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      track.appendChild(cloneFirst);
+      track.insertBefore(cloneLast, track.firstChild);
+
+      let pos = 1; // 1..total are real slides; 0 is cloneLast, total+1 is cloneFirst
+      let busy = false;
+      let timer = null;
+
+      function setTranslate(p, animate) {
+        track.style.transition = animate ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        track.style.transform = `translate3d(-${p * 100}%, 0, 0)`;
+      }
+      function syncDots() {
+        const realIdx = ((pos - 1) % total + total) % total;
+        dots.forEach((d, i) => d.classList.toggle('active', i === realIdx));
+      }
+      function step(delta) {
+        if (busy) return;
+        busy = true;
+        pos += delta;
+        setTranslate(pos, true);
+        syncDots();
+      }
+      track.addEventListener('transitionend', () => {
+        if (pos === total + 1) {
+          pos = 1;
+          setTranslate(pos, false);
+        } else if (pos === 0) {
+          pos = total;
+          setTranslate(pos, false);
+        }
+        busy = false;
+      });
+
+      setTranslate(pos, false);
+      syncDots();
+
+      function startAuto() {
+        clearInterval(timer);
+        timer = setInterval(() => step(1), 5500);
+      }
+      if (prevBtn) prevBtn.addEventListener('click', () => { step(-1); startAuto(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { step(1); startAuto(); });
+      dots.forEach((d) => d.addEventListener('click', () => {
+        const target = (Number(d.dataset.slide) || 0) + 1;
+        if (target === pos) return;
+        pos = target;
+        setTranslate(pos, true);
+        syncDots();
+        startAuto();
+      }));
+      wrap.addEventListener('mouseenter', () => clearInterval(timer));
+      wrap.addEventListener('mouseleave', startAuto);
+      startAuto();
+    })();
+
+    // 6. Dynamic version.json loader
+    (async function loadManifest() {
+      try {
+        const r = await fetch('./version.json?t=' + Date.now());
+        if (!r.ok) return;
+        const data = await r.json();
+        if (data.banner) {
+          const b = data.banner;
+          if (b.tag) document.getElementById('banner-tag').textContent = b.tag;
+          if (b.title) document.getElementById('banner-title').textContent = b.title;
+          if (b.desc) document.getElementById('banner-desc').textContent = b.desc;
+          if (Array.isArray(b.chips)) {
+            document.getElementById('banner-chips').innerHTML = b.chips.map((c) => `<span class="ev-chip">${c}</span>`).join('');
+          }
+          if (b.ctaText) document.getElementById('banner-cta').textContent = b.ctaText;
+          if (b.ctaHref) document.getElementById('banner-cta').href = b.ctaHref;
+        }
+        const list = document.getElementById('changelog-list');
+        if (list && Array.isArray(data.changelog)) {
+          list.innerHTML = '';
+          data.changelog.forEach((rel, idx) => {
+            const card = document.createElement('div');
+            card.className = 'release-card';
+            const dls = [];
+            if (rel.macDmg) dls.push(`<a class="btn btn-glass btn-sm" href="${rel.macDmg}" download="奇鱼-macOS-通用版.dmg">macOS .dmg</a>`);
+            if (rel.winExe) dls.push(`<a class="btn btn-glass btn-sm" href="${rel.winExe}" download="奇鱼-Windows-安装版-x64.exe">Windows 安装版 .exe</a>`);
+            if (rel.winZip) dls.push(`<a class="btn btn-glass btn-sm" href="${rel.winZip}" download="奇鱼-Windows-免安装版-x64.zip">Windows 免安装版 .zip</a>`);
+            card.innerHTML = `
+              <div class="release-head">
+                <div class="release-ver">v${rel.version}${(rel.tag || idx === 0) ? `<span class="release-tag">${rel.tag || '最新'}</span>` : ''}</div>
+                <div class="release-date">${rel.date || ''}</div>
+              </div>
+              <ul class="release-items">${(rel.highlights || []).map((h) => `<li>${h}</li>`).join('')}</ul>
+              ${dls.length ? `<div class="release-dls">${dls.join('')}</div>` : ''}
+            `;
+            list.appendChild(card);
+          });
+        }
+      } catch {}
+    })();
+
+    // ============================================================
+    // 7. QIYU OUTFIT WORKSHOP (TRY-ON + SORT/FILTER + LIKE + STUDIO MODAL)
+    // ============================================================
+    (function initOutfitWorkshop() {
+      const wsCanvas = document.getElementById('ws-pet-canvas');
+      const wsGrid = document.getElementById('ws-grid');
+      const wsWornTags = document.getElementById('ws-worn-tags');
+      if (!wsCanvas || !wsGrid || typeof QiYuPet === 'undefined') return;
+
+      // Live try-on QiYu
+      const wsPet = new QiYuPet(wsCanvas, {});
+      wsPet.sound.enabled = false;
+      wsPet.setPatrolMode('stay');
+      Object.keys(wsPet.accessories).forEach((k) => { wsPet.accessories[k] = false; });
+
+      function fitWsPet() {
+        const r = wsCanvas.getBoundingClientRect();
+        const w = r.width > 20 ? r.width : 260;
+        const h = r.height > 20 ? r.height : 260;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        wsCanvas.width = Math.round(w * dpr);
+        wsCanvas.height = Math.round(h * dpr);
+        wsPet.width = w;
+        wsPet.height = h;
+        wsPet.dpr = dpr;
+        wsPet.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wsPet.setScale(0.86);
+        wsPet.x = w * 0.5;
+        wsPet.y = h - 20;
+      }
+      fitWsPet();
+      window.addEventListener('resize', fitWsPet);
+      window.addEventListener('load', fitWsPet);
+      let lastT = performance.now();
+      function wsLoop(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        const r = wsCanvas.getBoundingClientRect();
+        if (r.width > 20 && r.height > 20 && (Math.abs(wsPet.width - r.width) > 2 || Math.abs(wsPet.height - r.height) > 2)) {
+          fitWsPet();
+        }
+        if (wsPet.mode === 'box' || wsPet.mode === 'lie' || wsPet.mode === 'sleep') wsPet.setMode('normal');
+        wsPet.x = wsPet.width * 0.5;
+        wsPet.y = wsPet.height - 20;
+        wsPet.update(dt);
+        wsPet.render();
+        requestAnimationFrame(wsLoop);
+      }
+      requestAnimationFrame(wsLoop);
+
+      // Generate adorable starter outfits so the Workshop is immediately rich & interactive!
+      function makeSamplePng(w, h, drawFn) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        drawFn(c.getContext('2d'), w, h);
+        return c.toDataURL('image/png');
+      }
+
+      const STARTER_OUTFITS = [
+        {
+          id: 'seed_beret', name: '草莓画家贝雷帽', slot: 'head', author: 'Table for Six', likes: 42,
+          createdAt: '2026-12-08T10:00:00Z',
+          imageData: makeSamplePng(260, 200, (c) => {
+            c.fillStyle = '#E84A5F';
+            c.beginPath(); c.ellipse(130, 96, 72, 34, -0.08, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#5C3A21'; c.beginPath(); c.roundRect(124, 50, 10, 18, 5); c.fill();
+            c.fillStyle = '#FFE29A';
+            [[98, 90], [126, 84], [156, 94], [114, 106], [146, 106]].forEach(([x, y]) => {
+              c.beginPath(); c.arc(x, y, 4.2, 0, Math.PI * 2); c.fill();
+            });
+          }),
+        },
+        {
+          id: 'seed_star_glasses', name: '星星派对墨镜', slot: 'face', author: '奇鱼设计部', likes: 36,
+          createdAt: '2026-12-08T12:30:00Z',
+          imageData: makeSamplePng(240, 160, (c) => {
+            const drawStar = (cx, cy) => {
+              c.fillStyle = '#2B211E'; c.strokeStyle = '#F4B342'; c.lineWidth = 4;
+              c.beginPath();
+              for (let i = 0; i < 10; i++) {
+                const r = i % 2 === 0 ? 28 : 13;
+                const a = -Math.PI / 2 + i * Math.PI / 5;
+                const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+                if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+              }
+              c.closePath(); c.fill(); c.stroke();
+            };
+            c.strokeStyle = '#F4B342'; c.lineWidth = 5;
+            c.beginPath(); c.moveTo(100, 80); c.lineTo(140, 80); c.stroke();
+            drawStar(86, 80); drawStar(154, 80);
+          }),
+        },
+        {
+          id: 'seed_hoodie', name: '牛油果卫衣', slot: 'clothes', author: 'T46 摸鱼组', likes: 51,
+          createdAt: '2026-12-09T02:15:00Z',
+          imageData: makeSamplePng(240, 240, (c) => {
+            // Cozy oversized avocado hoodie covering full QiYu torso cleanly!
+            c.fillStyle = '#5EB84D';
+            c.beginPath(); c.roundRect(54, 52, 132, 134, 24); c.fill();
+            // Ribbed hem & collar
+            c.fillStyle = '#479438';
+            c.beginPath(); c.roundRect(58, 170, 124, 16, 8); c.fill();
+            c.beginPath(); c.ellipse(120, 58, 34, 10, 0, 0, Math.PI * 2); c.fill();
+            // Kangaroo pocket
+            c.fillStyle = '#4A9C3B';
+            c.beginPath(); c.roundRect(82, 126, 76, 36, 12); c.fill();
+            // Cream drawstrings
+            c.strokeStyle = '#FFF9EE'; c.lineWidth = 4.5; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(106, 62); c.lineTo(106, 102); c.moveTo(134, 62); c.lineTo(134, 102); c.stroke();
+          }),
+        },
+        {
+          id: 'seed_stripe_socks', name: '暖冬条纹袜', slot: 'socks', author: '暖脚星人', likes: 29,
+          createdAt: '2026-12-07T18:00:00Z',
+          imageData: makeSamplePng(160, 200, (c) => {
+            // Exact leg-hugging sock inside safeRect (x=60..100, y=24..186, bottom r=20)
+            c.fillStyle = '#FFFDF8';
+            c.beginPath(); c.roundRect(60, 92, 40, 94, [0, 0, 20, 20]); c.fill();
+            c.fillStyle = '#E25A2B';
+            c.fillRect(60, 104, 40, 9); c.fillRect(60, 122, 40, 9);
+            c.fillStyle = '#2B5B53';
+            c.fillRect(60, 140, 40, 9);
+          }),
+        },
+        {
+          id: 'seed_boba', name: '冰镇珍珠奶茶', slot: 'hand', author: '续命选手', likes: 64,
+          createdAt: '2026-12-09T03:00:00Z',
+          imageData: makeSamplePng(200, 200, (c) => {
+            c.fillStyle = '#2B211E'; c.fillRect(95, 24, 12, 56);
+            c.fillStyle = '#F3CFA0';
+            c.beginPath(); c.moveTo(64, 72); c.lineTo(136, 72); c.lineTo(124, 158); c.lineTo(76, 158); c.closePath(); c.fill();
+            c.fillStyle = '#FFFDF8'; c.beginPath(); c.roundRect(58, 64, 84, 14, 7); c.fill();
+            c.fillStyle = '#3B2820';
+            [[84, 144], [100, 148], [114, 144], [92, 134], [108, 134]].forEach(([x, y]) => {
+              c.beginPath(); c.arc(x, y, 6.5, 0, Math.PI * 2); c.fill();
+            });
+          }),
+        },
+      ];
+
+      let allItems = [...STARTER_OUTFITS];
+      let activeSlot = 'all';
+      let activeSort = 'hot';
+      let likedArr = [];
+      try { likedArr = JSON.parse(localStorage.getItem('qiyu_ws_likes') || '[]') || []; } catch {}
+      const likedSet = new Set(likedArr);
+
+      function updateWornTags() {
+        const worn = Object.values(wsPet.customOutfits || {}).filter(Boolean);
+        wsWornTags.innerHTML = worn.map((o) => `<span class="ws-worn-tag">${String(o.name).replace(/</g, '&lt;')}</span>`).join('');
+      }
+
+      async function syncOutfitToLocalQiYu(item) {
+        // Also persist into shared localStorage for same-origin previews
+        try {
+          const saved = JSON.parse(localStorage.getItem('qiyu_custom_outfits_v1') || '[]') || [];
+          if (!saved.some((o) => o.id === item.id)) {
+            saved.unshift({ id: item.id, name: item.name, slot: item.slot, author: item.author, imageData: item.imageData, createdAt: item.createdAt });
+            localStorage.setItem('qiyu_custom_outfits_v1', JSON.stringify(saved));
+          }
+        } catch {}
+        // Push directly into the running native desktop QiYu pet via localhost bridge (ZERO file download!)
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 2500);
+          const r = await fetch('http://127.0.0.1:47621/api/import-outfit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              format: 'qiyu-outfit-v1',
+              id: item.id,
+              name: item.name,
+              slot: item.slot,
+              author: item.author,
+              imageData: item.imageData,
+              createdAt: item.createdAt || new Date().toISOString(),
+            }),
+            signal: ctrl.signal,
+          });
+          clearTimeout(timer);
+          if (r && r.ok) {
+            showWsToast(`已直接同步「${item.name}」到本地奇鱼衣柜并穿上！`);
+            return true;
+          }
+        } catch {}
+        showWsToast('请先打开桌面上的奇鱼（最新版），再点一下即可直接同步进衣柜～');
+        return false;
+      }
+
+      const OUTFITS_API = 'https://qiyu-bugevil.netlify.app/.netlify/functions/outfits';
+      const wsToastEl = document.getElementById('ws-toast');
+      let wsToastTimer = null;
+      function showWsToast(msg) {
+        if (!wsToastEl) return;
+        wsToastEl.textContent = msg;
+        wsToastEl.classList.add('show');
+        clearTimeout(wsToastTimer);
+        wsToastTimer = setTimeout(() => wsToastEl.classList.remove('show'), 2800);
+      }
+
+      const MY_PUBLISHED_KEY = 'qiyu_my_published_outfits_v1';
+      const LOCAL_PUBLISHED_ITEMS_KEY = 'qiyu_local_published_items_v1';
+      let myPublishedMap = {};
+      try { myPublishedMap = JSON.parse(localStorage.getItem(MY_PUBLISHED_KEY) || '{}') || {}; } catch {}
+      function saveMyPublishedMap() {
+        try { localStorage.setItem(MY_PUBLISHED_KEY, JSON.stringify(myPublishedMap)); } catch {}
+      }
+      let localPublishedItems = [];
+      try { localPublishedItems = JSON.parse(localStorage.getItem(LOCAL_PUBLISHED_ITEMS_KEY) || '[]') || []; } catch {}
+      function saveLocalPublishedItems() {
+        try { localStorage.setItem(LOCAL_PUBLISHED_ITEMS_KEY, JSON.stringify(localPublishedItems)); } catch {}
+      }
+      // Restore previously published local items so "我的" persists across refreshes!
+      if (localPublishedItems.length) {
+        const existingIds = new Set(allItems.map((x) => x.id));
+        localPublishedItems.forEach((it) => {
+          if (it && it.id && !existingIds.has(it.id)) allItems.unshift(it);
+        });
+      }
+
+      const wsDelBackdrop = document.getElementById('ws-del-backdrop');
+      const wsDelMsg = document.getElementById('ws-del-msg');
+      const wsDelCancel = document.getElementById('ws-del-cancel');
+      const wsDelConfirm = document.getElementById('ws-del-confirm');
+      let pendingDeleteItem = null;
+
+      function openDeleteConfirm(item) {
+        pendingDeleteItem = item;
+        if (wsDelMsg) wsDelMsg.textContent = `确定删除你发布的「${item.name}」吗？删除后将从服饰工坊移除。`;
+        if (wsDelBackdrop) wsDelBackdrop.classList.remove('hidden');
+      }
+      function closeDeleteConfirm() {
+        pendingDeleteItem = null;
+        if (wsDelBackdrop) wsDelBackdrop.classList.add('hidden');
+      }
+      if (wsDelCancel) wsDelCancel.addEventListener('click', closeDeleteConfirm);
+      if (wsDelBackdrop) wsDelBackdrop.addEventListener('click', (e) => { if (e.target === wsDelBackdrop) closeDeleteConfirm(); });
+      if (wsDelConfirm) {
+        wsDelConfirm.addEventListener('click', async () => {
+          const item = pendingDeleteItem;
+          closeDeleteConfirm();
+          if (!item) return;
+          const token = myPublishedMap[item.id];
+          if (token && !String(item.id).startsWith('local_')) {
+            try {
+              await fetch(OUTFITS_API + '?action=delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: item.id, deleteToken: token }),
+              });
+            } catch {}
+          }
+          delete myPublishedMap[item.id];
+          saveMyPublishedMap();
+          localPublishedItems = localPublishedItems.filter((x) => x.id !== item.id);
+          saveLocalPublishedItems();
+          allItems = allItems.filter((x) => x.id !== item.id);
+          if (wsPet.customOutfits && wsPet.customOutfits[item.slot] && wsPet.customOutfits[item.slot].id === item.id) {
+            wsPet.setCustomOutfit(item.slot, null);
+            updateWornTags();
+          }
+          renderWorkshopGrid();
+          showWsToast(`已删除「${item.name}」`);
+        });
+      }
+
+      const savedDraftChip = document.getElementById('ws-saved-draft-chip');
+      const savedDraftImg = document.getElementById('ws-saved-draft-img');
+      const savedDraftText = document.getElementById('ws-saved-draft-text');
+      function refreshSavedDraftChip() {
+        if (!savedDraftChip) return;
+        try {
+          const d = JSON.parse(localStorage.getItem('qiyu_web_studio_draft') || 'null');
+          if (d && d.imageData) {
+            const sl = (window.QIYU_OUTFIT_SLOTS && window.QIYU_OUTFIT_SLOTS[d.slot] && window.QIYU_OUTFIT_SLOTS[d.slot].label) || '装扮';
+            if (savedDraftImg) savedDraftImg.src = d.imageData;
+            if (savedDraftText) savedDraftText.textContent = `${sl}${d.name ? ' · ' + d.name : ''}`;
+            savedDraftChip.classList.remove('hidden');
+            return;
+          }
+        } catch {}
+        savedDraftChip.classList.add('hidden');
+      }
+      refreshSavedDraftChip();
+
+      function renderWorkshopGrid() {
+        const slotMeta = window.QIYU_OUTFIT_SLOTS || {};
+        let list = activeSlot === 'mine'
+          ? allItems.filter((it) => Object.prototype.hasOwnProperty.call(myPublishedMap, it.id))
+          : allItems.filter((it) => activeSlot === 'all' || it.slot === activeSlot);
+        if (activeSort === 'new') {
+          list = [...list].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        } else {
+          list = [...list].sort((a, b) => (b.likes || 0) - (a.likes || 0) || new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        }
+        wsGrid.innerHTML = '';
+        if (!list.length) {
+          wsGrid.innerHTML = activeSlot === 'mine'
+            ? '<div style="grid-column:1/-1;color:var(--ink-soft);padding:24px 0;">你还没有发布过装扮，点左侧「在线画一件」创作你的第一件吧！</div>'
+            : '<div style="grid-column:1/-1;color:var(--ink-soft);padding:24px 0;">这个分类还没有作品，点左侧「在线画一件」成为第一个创作者吧！</div>';
+          return;
+        }
+        list.forEach((item) => {
+          const isLiked = likedSet.has(item.id);
+          const isMine = Object.prototype.hasOwnProperty.call(myPublishedMap, item.id);
+          const isWorn = !!(wsPet.customOutfits && wsPet.customOutfits[item.slot] && wsPet.customOutfits[item.slot].id === item.id);
+          const sLabel = (slotMeta[item.slot] && slotMeta[item.slot].label) || item.slot;
+          const card = document.createElement('div');
+          card.className = 'ws-card';
+          card.innerHTML = `
+            <div class="ws-thumb-box" title="${isWorn ? '点一下脱下这件' : '点一下试穿到左侧奇鱼身上'}">
+              <button class="ws-slot-badge" type="button" data-filter-slot="${item.slot}">${sLabel}</button>
+              <img src="${item.imageData}" alt="" />
+            </div>
+            <div class="ws-card-title">${String(item.name).replace(/</g, '&lt;')}</div>
+            <div class="ws-card-meta"><span>作者：${String(item.author || '奇鱼玩家').replace(/</g, '&lt;')}</span></div>
+            <div class="ws-card-actions">
+              <button class="ws-mini-btn${isWorn ? ' active' : ''}" data-act="try">${isWorn ? '脱下' : '试穿'}</button>
+              <button class="ws-mini-btn ws-icon-btn${isLiked ? ' liked' : ''}" data-act="like" title="点赞" aria-label="点赞">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>${item.likes || 0}</span>
+              </button>
+              <button class="ws-mini-btn ws-icon-btn" data-act="dl" title="下载到衣橱" aria-label="下载">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              ${isMine ? `<button class="ws-mini-btn ws-icon-btn ws-del-btn" data-act="del" title="删除我的发布" aria-label="删除"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>` : ''}
+            </div>
+          `;
+          const toggleWear = () => {
+            if (isWorn) {
+              wsPet.setCustomOutfit(item.slot, null);
+            } else {
+              wsPet.setCustomOutfit(item.slot, item);
+              wsPet.jiggle(0.22);
+            }
+            updateWornTags();
+            renderWorkshopGrid();
+          };
+          card.querySelector('.ws-slot-badge').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            activeSlot = item.slot;
+            document.querySelectorAll('#ws-slot-filters .ws-pill').forEach((x) => x.classList.toggle('active', x.dataset.slot === activeSlot));
+            renderWorkshopGrid();
+          });
+          card.querySelector('.ws-thumb-box').addEventListener('click', toggleWear);
+          card.querySelector('[data-act="try"]').addEventListener('click', toggleWear);
+          card.querySelector('[data-act="like"]').addEventListener('click', async () => {
+            const wasLiked = likedSet.has(item.id);
+            const delta = wasLiked ? -1 : 1;
+            if (wasLiked) likedSet.delete(item.id);
+            else likedSet.add(item.id);
+            item.likes = Math.max(0, (item.likes || 0) + delta);
+            try { localStorage.setItem('qiyu_ws_likes', JSON.stringify([...likedSet])); } catch {}
+            renderWorkshopGrid();
+            if (!String(item.id).startsWith('seed_') && !String(item.id).startsWith('local_')) {
+              fetch(OUTFITS_API + '?action=like', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: item.id, delta }),
+              }).catch(() => {});
+            }
+          });
+          card.querySelector('[data-act="dl"]').addEventListener('click', () => {
+            syncOutfitToLocalQiYu(item);
+          });
+          const delBtn = card.querySelector('[data-act="del"]');
+          if (delBtn) {
+            delBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              openDeleteConfirm(item);
+            });
+          }
+          wsGrid.appendChild(card);
+        });
+      }
+      renderWorkshopGrid();
+
+      // Load remote community outfits from Netlify Blobs when online
+      fetch(OUTFITS_API + '?sort=hot').then((r) => r.ok ? r.json() : null).then((d) => {
+        if (d && Array.isArray(d.items) && d.items.length) {
+          allItems = [...d.items, ...STARTER_OUTFITS];
+          renderWorkshopGrid();
+        }
+      }).catch(() => {});
+
+      document.getElementById('ws-clear-tryon').addEventListener('click', () => {
+        wsPet.clearCustomOutfits();
+        updateWornTags();
+        renderWorkshopGrid();
+      });
+      document.querySelectorAll('#ws-slot-filters .ws-pill').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#ws-slot-filters .ws-pill').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeSlot = b.dataset.slot;
+          renderWorkshopGrid();
+        });
+      });
+      document.querySelectorAll('#ws-sort-tabs .ws-sort-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#ws-sort-tabs .ws-sort-tab').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeSort = b.dataset.sort;
+          renderWorkshopGrid();
+        });
+      });
+
+      // Online Workshop Drawing Modal (with Try-On Before Publish + Unsaved Guard)
+      const modal = document.getElementById('ws-modal-backdrop');
+      const modalTitle = document.getElementById('ws-modal-title');
+      const drawView = document.getElementById('ws-draw-view');
+      const tryonView = document.getElementById('ws-tryon-view');
+      const tryonCanvas = document.getElementById('ws-tryon-canvas');
+      const unsavedMask = document.getElementById('ws-unsaved-mask');
+      const wsGuide = document.getElementById('ws-guide-canvas');
+      const wsDraw = document.getElementById('ws-draw-canvas');
+      const wsDraftBanner = document.getElementById('ws-draft-banner');
+      const wsDraftThumb = document.getElementById('ws-draft-thumb');
+      const wsDraftMeta = document.getElementById('ws-draft-meta');
+      const wsWheelDot = document.getElementById('ws-wheel-dot');
+      let wsStudio = null;
+      let tryonPet = null;
+      let wsDirty = false;
+      let wsDarkBg = false;
+
+      const WS_SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+      const WS_MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      function applyWsTheme(dark) {
+        wsDarkBg = !!dark;
+        const sec = document.getElementById('workshop');
+        const stg = document.getElementById('ws-canvas-stage');
+        const tryStg = document.getElementById('ws-tryon-stage');
+        if (sec) sec.classList.toggle('ws-dark-preview', wsDarkBg);
+        if (stg) stg.classList.toggle('ws-dark-bg', wsDarkBg);
+        if (tryStg) tryStg.classList.toggle('ws-dark-bg', wsDarkBg);
+        if (wsStudio) wsStudio.setTheme(wsDarkBg);
+        document.querySelectorAll('[data-ws-theme-toggle]').forEach((b) => {
+          b.innerHTML = wsDarkBg ? WS_SUN_SVG : WS_MOON_SVG;
+        });
+      }
+      document.querySelectorAll('[data-ws-theme-toggle]').forEach((b) => {
+        b.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          applyWsTheme(!wsDarkBg);
+        });
+      });
+
+      function fitTryonPet() {
+        if (!tryonPet || !tryonCanvas) return;
+        const r = tryonCanvas.getBoundingClientRect();
+        const w = Math.max(260, r.width || 390);
+        const h = Math.max(220, r.height || 250);
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        tryonCanvas.width = Math.round(w * dpr);
+        tryonCanvas.height = Math.round(h * dpr);
+        tryonPet.width = w;
+        tryonPet.height = h;
+        tryonPet.dpr = dpr;
+        tryonPet.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        tryonPet.setScale(0.95);
+        tryonPet.x = w * 0.5;
+        tryonPet.y = h - 20;
+      }
+
+      function setModalStep(step) {
+        if (step === 'tryon') {
+          drawView.classList.add('hidden');
+          tryonView.classList.remove('hidden');
+          if (modalTitle) modalTitle.textContent = '试穿预览';
+          if (!tryonPet && tryonCanvas && typeof QiYuPet !== 'undefined') {
+            tryonPet = new QiYuPet(tryonCanvas, {});
+            tryonPet.sound.enabled = false;
+            tryonPet.setPatrolMode('stay');
+            Object.keys(tryonPet.accessories).forEach((k) => { tryonPet.accessories[k] = false; });
+            tryonCanvas.addEventListener('click', () => {
+              tryonPet.triggerJump();
+              tryonPet.jiggle(0.24);
+            });
+            let lt = performance.now();
+            const tick = (now) => {
+              const dt = Math.min(0.05, (now - lt) / 1000);
+              lt = now;
+              if (!modal.classList.contains('hidden') && !tryonView.classList.contains('hidden')) {
+                tryonPet.update(dt);
+                tryonPet.render();
+              }
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+          if (tryonPet) {
+            fitTryonPet();
+            tryonPet.clearCustomOutfits();
+            const item = buildWsPayload();
+            tryonPet.setCustomOutfit(item.slot, item);
+            tryonPet.triggerJump();
+            tryonPet.jiggle(0.22);
+          }
+        } else {
+          tryonView.classList.add('hidden');
+          drawView.classList.remove('hidden');
+          if (modalTitle) modalTitle.textContent = '在线给奇鱼画装扮';
+        }
+      }
+
+      function forceCloseWsModal() {
+        unsavedMask.classList.add('hidden');
+        modal.classList.add('hidden');
+        setModalStep('draw');
+        wsDirty = false;
+      }
+
+      function requestCloseWsModal() {
+        if (wsDirty && wsStudio && wsStudio.hasStrokes()) {
+          unsavedMask.classList.remove('hidden');
+          return;
+        }
+        forceCloseWsModal();
+      }
+
+      function saveCurrentDraftAndClose() {
+        if (!wsStudio) return;
+        try {
+          localStorage.setItem('qiyu_web_studio_draft', JSON.stringify({
+            slot: wsStudio.slot,
+            name: document.getElementById('ws-name').value.trim(),
+            author: document.getElementById('ws-author').value.trim(),
+            imageData: wsStudio.getDataUrl(),
+          }));
+        } catch {}
+        wsDirty = false;
+        refreshSavedDraftChip();
+        forceCloseWsModal();
+        showWsToast('草稿已保存！随时点左侧「继续上次草稿」接着画～');
+      }
+
+      function buildWsPayload() {
+        const sl = (window.QIYU_OUTFIT_SLOTS && window.QIYU_OUTFIT_SLOTS[wsStudio.slot] && window.QIYU_OUTFIT_SLOTS[wsStudio.slot].label) || '装扮';
+        return {
+          id: 'local_' + Date.now(),
+          name: document.getElementById('ws-name').value.trim() || `手绘${sl}`,
+          slot: wsStudio.slot,
+          author: document.getElementById('ws-author').value.trim() || '奇鱼玩家',
+          imageData: wsStudio.getDataUrl(),
+          likes: 0,
+          createdAt: new Date().toISOString(),
+        };
+      }
+
+      function loadDraftIntoModal() {
+        try {
+          const d = JSON.parse(localStorage.getItem('qiyu_web_studio_draft') || 'null');
+          if (d && d.imageData && wsStudio) {
+            const sl = d.slot || 'head';
+            wsStudio.loadImageData(d.imageData, sl);
+            document.querySelectorAll('#ws-studio-slots .ws-pill').forEach((x) => x.classList.toggle('active', x.dataset.slot === sl));
+            document.getElementById('ws-name').value = d.name || '';
+            document.getElementById('ws-author').value = d.author || '';
+            const m = window.QIYU_OUTFIT_SLOTS[sl];
+            if (m) document.getElementById('ws-studio-tip').textContent = m.tip;
+            wsDirty = false;
+          }
+        } catch {}
+        if (wsDraftBanner) wsDraftBanner.classList.add('hidden');
+      }
+
+      function openWsModal(autoResumeDraft = false) {
+        modal.classList.remove('hidden');
+        unsavedMask.classList.add('hidden');
+        setModalStep('draw');
+        if (!wsStudio && typeof window.QiYuOutfitStudio !== 'undefined') {
+          wsStudio = new window.QiYuOutfitStudio({
+            guideCanvas: wsGuide,
+            drawCanvas: wsDraw,
+            onChange: () => { if (wsStudio && wsStudio.hasStrokes()) wsDirty = true; },
+          });
+          if (wsDarkBg) wsStudio.setTheme(true);
+          const wsToolBtns = document.querySelectorAll('#ws-tools-row [data-tool]');
+          const setWsTool = (t) => {
+            wsStudio.setTool(t);
+            wsToolBtns.forEach((b) => b.classList.toggle('active', b.dataset.tool === t));
+          };
+          const wsImportImgBtn = document.getElementById('ws-import-img');
+          if (wsImportImgBtn) wsImportImgBtn.addEventListener('click', () => wsStudio.openImageImport());
+          const swWrap = document.getElementById('ws-swatches');
+          (window.QIYU_STUDIO_PALETTE || []).forEach((hex) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ws-swatch' + (hex === wsStudio.color ? ' active' : '');
+            b.style.background = hex;
+            b.addEventListener('click', () => {
+              wsStudio.setColor(hex);
+              if (wsStudio.tool === 'eraser') setWsTool('brush');
+              document.getElementById('ws-color-picker').value = hex;
+              if (wsWheelDot) wsWheelDot.style.background = hex;
+              swWrap.querySelectorAll('.ws-swatch').forEach((x) => x.classList.toggle('active', x === b));
+            });
+            swWrap.appendChild(b);
+          });
+          document.querySelectorAll('#ws-studio-slots .ws-pill').forEach((b) => {
+            b.addEventListener('click', () => {
+              document.querySelectorAll('#ws-studio-slots .ws-pill').forEach((x) => x.classList.remove('active'));
+              b.classList.add('active');
+              wsStudio.setSlot(b.dataset.slot, false);
+              wsDirty = false;
+              const m = window.QIYU_OUTFIT_SLOTS[b.dataset.slot];
+              if (m) document.getElementById('ws-studio-tip').textContent = m.tip;
+            });
+          });
+          wsToolBtns.forEach((b) => b.addEventListener('click', () => setWsTool(b.dataset.tool)));
+          document.getElementById('ws-color-picker').addEventListener('input', (e) => {
+            wsStudio.setColor(e.target.value);
+            if (wsStudio.tool === 'eraser') setWsTool('brush');
+            if (wsWheelDot) wsWheelDot.style.background = e.target.value;
+          });
+          document.getElementById('ws-brush-size').addEventListener('input', (e) => { wsStudio.brushSize = Number(e.target.value) || 8; });
+          document.getElementById('ws-undo').addEventListener('click', () => wsStudio.undo());
+          document.getElementById('ws-clear').addEventListener('click', () => { wsStudio.clear(); wsDirty = false; });
+        }
+        if (autoResumeDraft) {
+          loadDraftIntoModal();
+          return;
+        }
+        if (wsStudio) wsStudio.setSlot('head', false);
+        wsDirty = false;
+        document.querySelectorAll('#ws-studio-slots .ws-pill').forEach((x) => x.classList.toggle('active', x.dataset.slot === 'head'));
+        const hm = window.QIYU_OUTFIT_SLOTS && window.QIYU_OUTFIT_SLOTS.head;
+        if (hm) document.getElementById('ws-studio-tip').textContent = hm.tip;
+        if (wsDraftBanner) wsDraftBanner.classList.add('hidden');
+        try {
+          const d = JSON.parse(localStorage.getItem('qiyu_web_studio_draft') || 'null');
+          if (d && d.imageData && wsDraftBanner) {
+            const sl = (window.QIYU_OUTFIT_SLOTS && window.QIYU_OUTFIT_SLOTS[d.slot] && window.QIYU_OUTFIT_SLOTS[d.slot].label) || '装扮';
+            if (wsDraftThumb) wsDraftThumb.src = d.imageData;
+            if (wsDraftMeta) wsDraftMeta.textContent = `${sl}${d.name ? ' · ' + d.name : ''}`;
+            wsDraftBanner.classList.remove('hidden');
+          }
+        } catch {}
+      }
+
+      document.getElementById('ws-open-studio').addEventListener('click', () => openWsModal(false));
+      if (savedDraftChip) savedDraftChip.addEventListener('click', () => openWsModal(true));
+      document.getElementById('ws-modal-close').addEventListener('click', requestCloseWsModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) requestCloseWsModal(); });
+      document.getElementById('ws-unsaved-cancel').addEventListener('click', () => unsavedMask.classList.add('hidden'));
+      document.getElementById('ws-unsaved-save').addEventListener('click', saveCurrentDraftAndClose);
+      document.getElementById('ws-unsaved-discard').addEventListener('click', forceCloseWsModal);
+      document.getElementById('ws-draft-resume').addEventListener('click', loadDraftIntoModal);
+      document.getElementById('ws-draft-new').addEventListener('click', () => {
+        try { localStorage.removeItem('qiyu_web_studio_draft'); } catch {}
+        refreshSavedDraftChip();
+        if (wsDraftBanner) wsDraftBanner.classList.add('hidden');
+        if (wsStudio) wsStudio.clear();
+        wsDirty = false;
+        document.getElementById('ws-name').value = '';
+        showWsToast('已删除草稿');
+      });
+      document.getElementById('ws-save-draft').addEventListener('click', saveCurrentDraftAndClose);
+
+      const syncCurrentDrawingToQiYu = async () => {
+        if (!wsStudio || !wsStudio.hasStrokes()) { showWsToast('先画两笔再同步到衣柜吧～'); return; }
+        const item = buildWsPayload();
+        wsPet.setCustomOutfit(item.slot, item);
+        updateWornTags();
+        renderWorkshopGrid();
+        await syncOutfitToLocalQiYu(item);
+      };
+      document.getElementById('ws-download-only').addEventListener('click', syncCurrentDrawingToQiYu);
+      document.getElementById('ws-tryon-export').addEventListener('click', syncCurrentDrawingToQiYu);
+
+      document.getElementById('ws-tryon-btn').addEventListener('click', () => {
+        if (!wsStudio || !wsStudio.hasStrokes()) { showWsToast('先画两笔再试穿看看吧～'); return; }
+        const item = buildWsPayload();
+        wsPet.setCustomOutfit(item.slot, item);
+        updateWornTags();
+        setModalStep('tryon');
+      });
+      document.getElementById('ws-back-to-draw').addEventListener('click', () => setModalStep('draw'));
+
+      document.getElementById('ws-upload-submit').addEventListener('click', async () => {
+        if (!wsStudio || !wsStudio.hasStrokes()) { showWsToast('先画两笔再发布吧～'); return; }
+        const payload = buildWsPayload();
+        let created = { ...payload };
+        let deleteToken = 'local_del_' + Date.now();
+        try {
+          const r = await fetch(OUTFITS_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: payload.name, slot: payload.slot, author: payload.author, imageData: payload.imageData }),
+          });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.item) created = j.item;
+            if (j && j.deleteToken) deleteToken = j.deleteToken;
+          }
+        } catch {}
+        myPublishedMap[created.id] = deleteToken;
+        saveMyPublishedMap();
+        localPublishedItems.unshift(created);
+        saveLocalPublishedItems();
+        allItems.unshift(created);
+        activeSort = 'new';
+        document.querySelectorAll('#ws-sort-tabs .ws-sort-tab').forEach((x) => x.classList.toggle('active', x.dataset.sort === 'new'));
+        try { localStorage.removeItem('qiyu_web_studio_draft'); } catch {}
+        refreshSavedDraftChip();
+        wsPet.setCustomOutfit(created.slot, created);
+        updateWornTags();
+        renderWorkshopGrid();
+        forceCloseWsModal();
+        showWsToast(`「${created.name}」已发布到工坊！随时可自己删除～`);
+      });
+    })();
+  </script>
+</body>
+</html>
