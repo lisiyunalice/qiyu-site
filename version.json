@@ -3,11 +3,13 @@
   "releasedAt": "2026-12-10",
   "notes": "重磅大版本 v1.6.0：全新上线「奇鱼成就礼盒」阶段套装任务与彩虹礼盒气泡、「奇鱼每日小卖部」木质货架（丰富美食饮品 + 500 T币豪赌盲盒 + 限定发型/染色/SSR翅膀与新动作）、每日 13:30 限时小摊活动、背包拖拽喂食卡通反应、海绵拖拽擦澡与开心吐 T 币！",
   "mac": {
+    "version": "1.6.1",
     "zipUrl": "https://qiyu.bugevil.asia/downloads/qiyu-mac-update.zip",
     "dmgUrl": "https://qiyu.bugevil.asia/downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg",
     "fallbackZipUrl": "https://qiyu-bugevil.netlify.app/downloads/qiyu-mac-update.zip"
   },
   "windows": {
+    "version": "1.5.1",
     "installerUrl": "https://qiyu.bugevil.asia/downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe",
     "portableUrl": "https://qiyu.bugevil.asia/downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%85%8D%E5%AE%89%E8%A3%85%E7%89%88-x64.zip",
     "fallbackInstallerUrl": "https://qiyu-bugevil.netlify.app/downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe"

@@ -12,7 +12,7 @@
     {
       id: 'tarot',
       title: '嘛哩嘛哩哄！神秘的占卜挑战',
-      desc: '找奇鱼塔罗占卜，集齐「星辰占卜师」整套装扮',
+      desc: '每次完成塔罗占卜计 1 次，集齐「星辰占卜师」整套装扮',
       stages: [
         { target: 5, unit: '次', acc: 'starBlush', name: '星星贴纸腮红', cat: '面饰' },
         { target: 20, unit: '次', acc: 'starHalo', name: '悬浮星月光环', cat: '头饰' },
@@ -22,7 +22,7 @@
     {
       id: 'sticks',
       title: '摇一摇！今日好运求签录',
-      desc: '摇动灵签筒，集齐「开运锦鲤神」整套装扮',
+      desc: '每次摇动灵签筒求签计 1 次，集齐「开运锦鲤神」整套装扮',
       stages: [
         { target: 5, unit: '次', acc: 'luckyKnot', name: '招财小红福结', cat: '颈饰' },
         { target: 15, unit: '次', acc: 'darumaHat', name: '开运达摩头套', cat: '头饰' },
@@ -32,7 +32,7 @@
     {
       id: 'chat',
       title: '话痨好朋友！奇鱼茶话会',
-      desc: '和奇鱼聊天唠嗑，解锁投喂玩法并集齐「法式咖啡师」全套',
+      desc: '每次发消息和奇鱼聊天计 1 条，集齐「法式咖啡师」全套',
       stages: [
         { target: 15, unit: '条', acc: 'baristaApron', name: '咖啡师半身围裙', cat: '服饰' },
         { target: 50, unit: '条', acc: 'roundGoldGlasses', name: '设计师金丝圆眼镜', cat: '面饰' },
@@ -42,7 +42,7 @@
     {
       id: 'jumprope',
       title: '动起来！跳绳健身达人',
-      desc: '陪奇鱼玩跳绳，解锁海绵擦澡并集齐「运动冠军」全套',
+      desc: '每次陪奇鱼玩一局跳绳计 1 次，集齐「运动冠军」全套',
       stages: [
         { target: 3, unit: '次', acc: 'sportHeadband', name: '元气运动发带', cat: '头饰' },
         { target: 10, unit: '次', acc: 'trackJacket', name: '复古运动外套', cat: '服饰' },
@@ -52,7 +52,7 @@
     {
       id: 'workshop',
       title: '奇鱼大裁缝！工坊设计师',
-      desc: '画装扮并发布到工坊，集齐「高定设计师」全套',
+      desc: '每次绘制装扮并保存或发布计 1 件，集齐「高定设计师」全套',
       stages: [
         { target: 1, unit: '件', acc: 'tailorTape', name: '裁缝卷尺围脖', cat: '颈饰' },
         { target: 5, unit: '件', acc: 'micHeadset', name: '高定珍珠小礼帽', cat: '头饰' },
@@ -62,7 +62,7 @@
     {
       id: 'focus',
       title: '效率拉满！自律打工人',
-      desc: '完成 Todo / 专注或开通飞书提醒，集齐「T46 霸总精英」全套',
+      desc: '每完成 1 条 Todo 或同步飞书提醒计 1 次，集齐「T46 霸总精英」全套',
       stages: [
         { target: 1, unit: '次', acc: 'vipBadge', name: 'T46 精英金边工牌', cat: '颈饰' },
         { target: 5, unit: '次', acc: 'bossSuit', name: '霸总双排扣小西装', cat: '服饰' },
@@ -71,8 +71,8 @@
     },
     {
       id: 'friends',
-      title: '飞吧乌球！奇遇 Friends 玩伴',
-      desc: '呼唤海洋朋友或甩飞乌球，集齐「海洋小船长」全套',
+      title: '海洋小伙伴！奇遇 Friends 聚会',
+      desc: '每次右键呼唤海洋朋友出场计 1 次，集齐「海洋小船长」全套',
       stages: [
         { target: 5, unit: '次', acc: 'piratePatch', name: '小海盗独眼罩', cat: '面饰' },
         { target: 20, unit: '次', acc: 'sailorSuit', name: '蓝白水手服', cat: '服饰' },
@@ -80,9 +80,59 @@
       ],
     },
     {
+      id: 'wuqiu',
+      title: '飞吧乌球！弹力抛接大挑战',
+      desc: '每次拖拽并甩飞乌球计 1 次，收获 T 币与奇鱼最爱零食',
+      stages: [
+        { target: 5, unit: '次', acc: null, coins: 80, name: '80 T币 零花钱', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, bagItem: 'f01', bagQty: 3, name: '厚切三文鱼刺身 ×3', cat: '美食' },
+        { target: 40, unit: '次', acc: null, coins: 250, name: '250 T币 弹射奖金', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'feeder',
+      title: '小小美食家！奇鱼投喂品鉴师',
+      desc: '每次从背包拖食物或饮品喂奇鱼计 1 次，赢取饮品与限定染色',
+      stages: [
+        { target: 3, unit: '次', acc: null, coins: 60, name: '60 T币 餐补', cat: 'T币' },
+        { target: 12, unit: '次', acc: null, bagItem: 'd01', bagQty: 2, name: '黑糖珍珠鲜奶茶 ×2', cat: '饮品' },
+        { target: 30, unit: '次', acc: null, bagItem: 'sp02', bagQty: 1, name: '染色药水 · 薄荷苏打绿', cat: '道具' },
+      ],
+    },
+    {
+      id: 'bath',
+      title: '香喷喷！泡泡浴搓澡大师',
+      desc: '每次用海绵把奇鱼搓干净计 1 次，收获 T 币与清爽好物',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 60, name: '60 T币 澡堂补贴', cat: 'T币' },
+        { target: 8, unit: '次', acc: null, bagItem: 'd11', bagQty: 2, name: '草莓麻薯波波冰 ×2', cat: '饮品' },
+        { target: 20, unit: '次', acc: null, bagItem: 'sp03', bagQty: 1, name: '染色药水 · 海盐冰蓝', cat: '道具' },
+      ],
+    },
+    {
+      id: 'shopper',
+      title: '小卖部常客！逛街剁手王',
+      desc: '每次在小卖部购买商品或开盲盒计 1 次，返现 T 币与隐藏补给',
+      stages: [
+        { target: 3, unit: '次', acc: null, coins: 80, name: '80 T币 返现券', cat: 'T币' },
+        { target: 10, unit: '次', acc: null, bagItem: 'wangzai_milk', bagQty: 1, name: '隐藏款 · 旺仔牛奶 ×1', cat: '隐藏饮品' },
+        { target: 25, unit: '次', acc: null, coins: 300, name: '300 T币 尊享返利', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'wordguess',
+      title: '默契大考验！猜词小天才',
+      desc: '每次和奇鱼玩「你猜我想啥」提交猜测计 1 次，赢取零食与 T 币',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 70, name: '70 T币 脑力奖', cat: 'T币' },
+        { target: 8, unit: '次', acc: null, bagItem: 'f05', bagQty: 2, name: '牛油果鳗鱼卷 ×2', cat: '美食' },
+        { target: 20, unit: '次', acc: null, coins: 220, name: '220 T币 默契大奖', cat: 'T币' },
+      ],
+    },
+    {
       id: 'petting',
       title: '好软好 Q！揉揉奇鱼大行动',
-      desc: '摸摸奇鱼的头或拖拽奇鱼头，收获森林小熊装扮与 T 币',
+      desc: '每次摸摸奇鱼的头计 1 次，收获森林小熊装扮与 T 币',
       stages: [
         { target: 10, unit: '次', acc: 'sprout', name: '头顶小嫩芽', cat: '头饰' },
         { target: 30, unit: '次', acc: 'bearHoodie', name: '软萌小熊连帽卫衣', cat: '服饰' },
@@ -92,7 +142,7 @@
     {
       id: 'companion',
       title: '每日打卡！常驻桌面的好伙伴',
-      desc: '每天打开奇鱼陪你，集齐「云朵晚安」睡衣套与纪念蛋糕帽',
+      desc: '每天打开奇鱼自动打卡计 1 天，集齐「云朵晚安」睡衣套与蛋糕帽',
       stages: [
         { target: 3, unit: '天', acc: 'sleepCap', name: '波点慵懒睡帽', cat: '头饰' },
         { target: 7, unit: '天', acc: 'cloudPajamas', name: '软乎乎云朵睡衣', cat: '服饰' },
@@ -102,7 +152,7 @@
     {
       id: 'stubborn',
       title: '不听劝！铁头抽签大冒险',
-      desc: '被奇鱼拦住仍坚持抽签，解锁「叛逆小恶魔」双件套',
+      desc: '求签被奇鱼拦住后仍坚持抽签计 1 次，解锁「叛逆小恶魔」双件套',
       stages: [
         { target: 1, unit: '次', acc: 'bandaid', name: '酷酷创可贴', cat: '面饰' },
         { target: 3, unit: '次', acc: 'devilHorns', name: '叛逆小恶魔角', cat: '头饰' },
@@ -425,9 +475,13 @@
       if ((rState.counts[questId] || 0) < st.target) return false;
 
       rState.claimed[key] = true;
-      if (st.coins) rState.coins += st.coins;
+      if (st.coins) rState.coins = Math.min(999999, (rState.coins || 0) + st.coins);
       if (st.acc && !rState.unlockedAccs.includes(st.acc)) {
         rState.unlockedAccs.push(st.acc);
+      }
+      if (st.bagItem) {
+        const rewardItem = ALL_ITEMS.find((x) => x.id === st.bagItem);
+        if (rewardItem) addBagItem(rewardItem, st.bagQty || 1);
       }
       rState.care.happy = Math.min(100, rState.care.happy + 15);
       persist();
@@ -444,6 +498,8 @@
           wearBtn.dataset.acc = st.acc;
           toast.classList.remove('hidden');
         }
+      } else if (st.bagItem) {
+        say(`领到「${st.name}」啦！已经放进你的背包里咯～`, 3200, { force: true });
       } else if (st.coins) {
         say(`领到 ${st.coins} T币礼袋啦！快去小卖部逛逛～`, 3200, { force: true });
       }
@@ -532,6 +588,11 @@
       workshop: { bg: '#FFF0F6', fg: '#D6336C', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>' },
       focus: { bg: '#E7F5FF', fg: '#1C7ED6', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' },
       friends: { bg: '#E7F5FF', fg: '#1971C2', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4 4 0 0 1 4 4v2"/></svg>' },
+      wuqiu: { bg: '#E3FAFC', fg: '#0C8599', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6"/><path d="M8 17c-1 2-1 3 0 4M12 17v4M16 17c1 2 1 3 0 4"/><path d="M16 4l4-1-1 4"/></svg>' },
+      feeder: { bg: '#FFF4E6', fg: '#D9480F', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>' },
+      bath: { bg: '#E7F5FF', fg: '#15AABF', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="16" cy="17" r="2"/><circle cx="10" cy="6" r="1.8"/></svg>' },
+      shopper: { bg: '#FFF9DB', fg: '#C97A00', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' },
+      wordguess: { bg: '#F3F0FF', fg: '#6741D9', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.3 2.1-2.3 3.4"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>' },
       petting: { bg: '#FFF0F6', fg: '#F06595', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
       companion: { bg: '#FFF9DB', fg: '#E67700', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' },
       stubborn: { bg: '#FFF4E6', fg: '#E8590C', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
@@ -675,6 +736,7 @@
         return;
       }
       rState.coins -= total;
+      global.__qiyuTrackAchievement('shopper', 1);
       if (item.type === 'special' && item.kind !== 'dye') {
         if (!rState.ownedSpecials.includes(item.id)) rState.ownedSpecials.push(item.id);
         if (item.id === 'sp20') spawnSakuraShower();
@@ -860,6 +922,7 @@
                   return;
                 }
                 rState.coins -= 50;
+              global.__qiyuTrackAchievement('shopper', 1);
                 rState.wangzaiDoneDate = today;
                 addBagItem(WANGZAI_MILK, 1);
                 persist();
@@ -998,6 +1061,7 @@
               return;
             }
             rState.coins -= price;
+          global.__qiyuTrackAchievement('shopper', 1);
           if (kind === 'snack') {
             // 9% small chance to pull hilarious blind-box trash (expired moldy bread / fishbone / old shoe!)
             if (DUDS.length && Math.random() < 0.09) {
@@ -1106,6 +1170,7 @@
           pet.jiggle(0.3);
         }
         say(item.line || `吃掉了「${item.name}」！`, 3200, { force: true });
+        global.__qiyuTrackAchievement('feeder', 1);
       }
       bagEntry.qty--;
       if (bagEntry.qty <= 0) {
@@ -1346,6 +1411,7 @@
             for (let k = 0; k < 14; k++) spawnScrubBubble(pet.x + (Math.random() - 0.5) * 75, pet.y - 95 * pet.SCALE + (Math.random() - 0.5) * 75);
             pet.triggerJump();
             say('洗完香喷喷亮晶晶啦！谢谢你给我擦澡～', 3000, { force: true });
+            global.__qiyuTrackAchievement('bath', 1);
             maybeDropHappyTCoin(false);
             persist();
           }
@@ -1731,6 +1797,7 @@
       else if (t.closest('#studio-publish-btn') || t.closest('#studio-save-local-btn')) global.__qiyuTrackAchievement('workshop', 1);
       else if (t.closest('#btn-feishu-sync')) global.__qiyuTrackAchievement('focus', 1);
       else if (t.closest('[data-action="summon-friend"]')) global.__qiyuTrackAchievement('friends', 1);
+      else if (t.closest('#btn-wg-guess')) global.__qiyuTrackAchievement('wordguess', 1);
     }, true);
     document.addEventListener('change', (e) => {
       const t = e.target;
@@ -1751,16 +1818,10 @@
     let dailyEventEl = null;
     let dailyEventActive = false;
     let stallConsiderClicks = 0;
-    let savedVendorTorso = null;
-    const VENDOR_TORSO_KEYS = ['hoodie', 'sweater', 'santaCoat', 'elfTunic', 'baristaApron', 'koiHaori', 'starCape', 'trackJacket', 'tweedJacket', 'bossSuit', 'sailorSuit', 'bearHoodie', 'cloudPajamas', 'astroRobe', 'royalCape'];
 
     function endDailyVendorEvent(customMsg) {
       dailyEventActive = false;
       pet.accessories.vendorApron = false;
-      if (savedVendorTorso) {
-        VENDOR_TORSO_KEYS.forEach((k) => { pet.accessories[k] = !!savedVendorTorso[k]; });
-        savedVendorTorso = null;
-      }
       if (typeof syncWardrobeUI === 'function') syncWardrobeUI();
       if (typeof saveState === 'function') saveState();
       rState.dailyEventDoneDateV3 = todayStr();
@@ -1772,11 +1833,6 @@
     function launchDailyVendorEvent() {
       if (dailyEventActive || rState.dailyEventDoneDateV3 === todayStr()) return;
       dailyEventActive = true;
-      savedVendorTorso = {};
-      VENDOR_TORSO_KEYS.forEach((k) => {
-        savedVendorTorso[k] = !!pet.accessories[k];
-        pet.accessories[k] = false;
-      });
       pet.accessories.vendorApron = true;
       if (typeof syncWardrobeUI === 'function') syncWardrobeUI();
       if (pet.clingSide) {

@@ -986,10 +986,62 @@
       border-color: var(--orange);
       color: #fff;
     }
+    .ws-grid-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .ws-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
+      max-height: 500px;
+      overflow-y: auto;
+      padding: 2px 4px 6px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(226, 90, 43, 0.32) transparent;
+      transition: max-height 0.28s ease;
+    }
+    .ws-grid.expanded {
+      max-height: 1180px;
+    }
+    .ws-grid::-webkit-scrollbar { width: 6px; }
+    .ws-grid::-webkit-scrollbar-thumb {
+      background: rgba(226, 90, 43, 0.28);
+      border-radius: 999px;
+    }
+    .ws-grid::-webkit-scrollbar-thumb:hover { background: rgba(226, 90, 43, 0.5); }
+    .ws-expand-btn {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .ws-expand-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: #FFF7F0;
+    }
+    .ws-input-error {
+      border-color: #E25A2B !important;
+      box-shadow: 0 0 0 3px rgba(226, 90, 43, 0.22) !important;
+      animation: wsInputShake 0.32s ease;
+    }
+    @keyframes wsInputShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
     }
     .ws-card {
       background: var(--paper);
@@ -1779,7 +1831,10 @@
                 </div>
               </div>
             </div>
-            <div class="ws-grid" id="ws-grid"></div>
+            <div class="ws-grid-shell">
+              <div class="ws-grid" id="ws-grid"></div>
+              <button class="ws-expand-btn hidden" id="ws-grid-toggle" type="button">展开更多装扮（最多显示 5 行，其余可滚动） ▾</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1841,24 +1896,14 @@
             <span style="font-size:11.5px;color:var(--ink-soft);">笔刷粗细</span>
             <input type="range" id="ws-brush-size" min="2" max="24" value="8" style="flex:1;" />
           </div>
-          <div class="ws-inputs">
-            <div class="ws-field">
-              <label for="ws-name">装扮名称</label>
-              <input type="text" id="ws-name" placeholder="如：小熊发箍" maxlength="18" />
-            </div>
-            <div class="ws-field" style="max-width:136px;">
-              <label for="ws-author">作者署名</label>
-              <input type="text" id="ws-author" placeholder="你的昵称" maxlength="14" />
-            </div>
-          </div>
           <div style="display:flex;gap:8px;margin-top:2px;">
             <button class="btn btn-glass btn-sm" id="ws-save-draft" type="button">保存草稿</button>
             <button class="btn btn-glass btn-sm" id="ws-download-only" type="button">同步到衣柜</button>
-            <button class="btn btn-primary btn-sm" id="ws-tryon-btn" type="button" style="flex:1;">试穿</button>
+            <button class="btn btn-primary btn-sm" id="ws-tryon-btn" type="button" style="flex:1;">下一步：试穿并署名</button>
           </div>
         </div>
 
-        <!-- Step 2: Live Try-On View (Try on before publishing!) -->
+        <!-- Step 2: Live Try-On View (Try on + Name & Author before publishing!) -->
         <div class="ws-tryon-view hidden" id="ws-tryon-view">
           <div class="ws-tryon-stage" id="ws-tryon-stage" title="点一下奇鱼看动态效果">
             <button class="ws-theme-btn" data-ws-theme-toggle type="button" title="切换日/夜背景预览" aria-label="切换日夜背景">
@@ -1866,7 +1911,17 @@
             </button>
             <canvas id="ws-tryon-canvas"></canvas>
           </div>
-          <div style="font-size:12px;color:var(--ink-soft);text-align:center;" id="ws-tryon-caption">点一下奇鱼看看动态效果，满意后点「发布到工坊」分享给大家～</div>
+          <div style="font-size:12px;color:var(--ink-soft);text-align:center;" id="ws-tryon-caption">点一下奇鱼看看动态效果，起个名字并署名后即可发布到工坊～</div>
+          <div class="ws-inputs">
+            <div class="ws-field">
+              <label for="ws-name">装扮名称 <span style="color:var(--orange);">*</span></label>
+              <input type="text" id="ws-name" placeholder="如：小熊发箍" maxlength="18" />
+            </div>
+            <div class="ws-field" style="max-width:136px;">
+              <label for="ws-author">作者署名 <span style="color:var(--orange);">*</span></label>
+              <input type="text" id="ws-author" placeholder="你的昵称" maxlength="14" />
+            </div>
+          </div>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-glass btn-sm" id="ws-back-to-draw" type="button">继续修改</button>
             <button class="btn btn-glass btn-sm" id="ws-tryon-export" type="button">同步到衣柜</button>
@@ -3221,6 +3276,7 @@
           }
           wsGrid.appendChild(card);
         });
+        if (typeof syncWsGridToggleVisibility === 'function') syncWsGridToggleVisibility();
       }
       renderWorkshopGrid();
 
@@ -3526,8 +3582,49 @@
       });
       document.getElementById('ws-back-to-draw').addEventListener('click', () => setModalStep('draw'));
 
+      const wsNameInput = document.getElementById('ws-name');
+      const wsAuthorInput = document.getElementById('ws-author');
+      const wsGridToggleBtn = document.getElementById('ws-grid-toggle');
+      function flashWsInputError(el) {
+        if (!el) return;
+        el.classList.remove('ws-input-error');
+        void el.offsetWidth;
+        el.classList.add('ws-input-error');
+      }
+      [wsNameInput, wsAuthorInput].forEach((inp) => {
+        if (inp) inp.addEventListener('input', () => inp.classList.remove('ws-input-error'));
+      });
+      if (wsGridToggleBtn) {
+        wsGridToggleBtn.addEventListener('click', () => {
+          const isExp = wsGrid.classList.toggle('expanded');
+          wsGridToggleBtn.textContent = isExp
+            ? '收起工坊列表 ▴'
+            : '展开更多装扮（最多显示 5 行，其余可滚动） ▾';
+        });
+      }
+      function syncWsGridToggleVisibility() {
+        if (!wsGridToggleBtn || !wsGrid) return;
+        requestAnimationFrame(() => {
+          const needsExpand = wsGrid.scrollHeight > 515;
+          wsGridToggleBtn.classList.toggle('hidden', !needsExpand);
+        });
+      }
+
       document.getElementById('ws-upload-submit').addEventListener('click', async () => {
         if (!wsStudio || !wsStudio.hasStrokes()) { showWsToast('先画两笔再发布吧～'); return; }
+        const rawName = wsNameInput ? wsNameInput.value.trim() : '';
+        const rawAuthor = wsAuthorInput ? wsAuthorInput.value.trim() : '';
+        if (!rawName || !rawAuthor) {
+          if (!rawName) flashWsInputError(wsNameInput);
+          if (!rawAuthor) flashWsInputError(wsAuthorInput);
+          const firstMissing = !rawName ? wsNameInput : wsAuthorInput;
+          if (firstMissing) firstMissing.focus();
+          const msg = (!rawName && !rawAuthor)
+            ? '请先给装扮起个名字并填写作者署名再发布哦～'
+            : (!rawName ? '请先给装扮起个名字再发布哦～' : '请先填写作者署名再发布哦～');
+          showWsToast(msg);
+          return;
+        }
         const payload = buildWsPayload();
         let created = { ...payload };
         let deleteToken = 'local_del_' + Date.now();

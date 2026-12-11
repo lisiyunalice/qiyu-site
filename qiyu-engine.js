@@ -2437,9 +2437,10 @@ class QiYuPet {
 
     // 1. Elastic torso first (computes exact spine curve & hip width so legs & scarf align 100% flush!)
     const spine = this.computeElasticSpine(hipX, hipY, headX, headY, s);
+    const tempRole = this.isTempRoleActive();
 
     // 1.5 SSR Flapping Wings & SSR Action Back FX (drawn BEHIND torso & tentacles!)
-    if (!this.sticksMonkOverride) {
+    if (!tempRole) {
       this.drawSsrWingsBehind(ctx, spine, s);
       if (this.ssrAction && this.ssrAction.timer > 0) {
         this.drawSsrActionFx(ctx, hipX, hipY, headX, headY, s);
@@ -2447,8 +2448,8 @@ class QiYuPet {
     }
 
     // 2. Six smooth squid tentacles + raised 6th leg for custom handheld at the VERY BOTTOM layer (behind torso & ALL outfits!)
-    this.drawSquidTentacles(ctx, hipX, hipY, s, spine.halfBase, (this.accessories.maidOutfit && !this.sticksMonkOverride) ? 'inner' : 'all');
-    if (!this.sticksMonkOverride) {
+    this.drawSquidTentacles(ctx, hipX, hipY, s, spine.halfBase, (this.accessories.maidOutfit && !tempRole) ? 'inner' : 'all');
+    if (!tempRole) {
       this.drawCustomHandArm(ctx, spine, s);
     }
 
@@ -2456,39 +2457,41 @@ class QiYuPet {
     this.drawElasticTorso(ctx, spine, hipX, hipY, s);
 
     // 4. Monk Robe / Chinese New Year Tangzhuang / Maid Outfit
-    if (this.accessories.monkRobe || this.sticksMonkOverride) {
+    if (this.sticksMonkOverride || (!tempRole && this.accessories.monkRobe)) {
       this.drawMonkRobe(ctx, hipX, hipY, headX, headY, s);
     }
-    if (this.accessories.cnyTangzhuang && !this.sticksMonkOverride) {
+    if (this.accessories.cnyTangzhuang && !tempRole) {
       this.drawCnyTangzhuang(ctx, spine, s);
     }
-    if (this.accessories.santaOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.santaOutfit && !tempRole) {
       this.drawSantaOutfit(ctx, spine, s);
     }
-    if (this.accessories.elfOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.elfOutfit && !tempRole) {
       this.drawElfOutfit(ctx, spine, s);
     }
-    if (this.accessories.reindeerOnesie && !this.sticksMonkOverride) {
+    if (this.accessories.reindeerOnesie && !tempRole) {
       this.drawReindeerOnesie(ctx, spine, s);
     }
-    if (!this.sticksMonkOverride) {
+    if (!tempRole || this.accessories.vendorApron) {
       this.drawRewardTorsoOutfits(ctx, spine, s);
+    }
+    if (!tempRole) {
       this.drawCustomTorso(ctx, spine, s);
     }
-    if (this.accessories.maidOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.maidOutfit && !tempRole) {
       this.drawMaidOutfit(ctx, hipX, hipY, s, spine.halfBase);
       // Draw the outer 2 tentacles (arms) ON TOP of the maid skirt, emerging cleanly!
       this.drawSquidTentacles(ctx, hipX, hipY, s, spine.halfBase, 'outer');
     }
 
     // 5. Body neckwear anchored directly onto the actual curved spine (never detaches on stretch!)
-    if (this.accessories.tie) {
+    if (!tempRole && this.accessories.tie) {
       this.drawTie(ctx, spine, s);
     }
-    if (this.accessories.bowTie) {
+    if (!tempRole && this.accessories.bowTie) {
       this.drawBowTie(ctx, spine, s);
     }
-    if (this.accessories.scarf) {
+    if (!tempRole && this.accessories.scarf) {
       this.drawScarf(ctx, spine, s);
     }
 
@@ -2504,7 +2507,7 @@ class QiYuPet {
     ctx.restore();
 
     // Custom handheld prop rendered IN FRONT of the head (arm already drawn cleanly under clothes!)
-    if (!this.sticksMonkOverride) {
+    if (!tempRole) {
       this.drawCustomHandProp(ctx, spine, s);
     }
 
@@ -3336,7 +3339,7 @@ class QiYuPet {
       ctx.stroke();
 
       // Socks (White / Yellow / Fishnet): all 6 feet, OR middle 4 (1..4) when gloves are worn on outer 2!
-      const allowSock = !(this.accessories.glovesOnFeet && isOuter);
+      const allowSock = !this.isTempRoleActive() && !(this.accessories.glovesOnFeet && isOuter);
       const tSock = 0.48;
       const mtS = 1 - tSock;
       const mx = mtS * mtS * mtS * baseX + 3 * mtS * mtS * tSock * cp1X + 3 * mtS * tSock * tSock * cp2X + tSock * tSock * tSock * tipX;
@@ -4509,8 +4512,10 @@ class QiYuPet {
       ctx.fill();
     }
 
+    const tempRole = this.isTempRoleActive();
+
     // ---- OVERSIZED STYLISH GLASSES (generously frames QiYu's big white eyes!) ----
-    if (this.accessories.glasses) {
+    if (!tempRole && this.accessories.glasses) {
       const lensX = 20.5 * s;
       const lensRx = 18.0 * s;
       const lensRy = 19.2 * s;
@@ -4555,7 +4560,7 @@ class QiYuPet {
     }
 
     // ---- OVERSIZED COOL SUNGLASSES (bold statement shades covering the giant eyes!) ----
-    if (this.accessories.sunglasses) {
+    if (!tempRole && this.accessories.sunglasses) {
       const shadeW = 35 * s;
       const shadeH = 28 * s;
       const gap = 3.5 * s;
@@ -4612,7 +4617,7 @@ class QiYuPet {
     }
 
     // ---- REFINED HATS ----
-    if (this.accessories.bucketHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
+    if (!tempRole && this.accessories.bucketHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
       // Refined structured beige/sage bucket hat with stitching, ribbon band & mini brand tag!
       ctx.save();
       ctx.translate(0, topY + 3 * s);
@@ -4685,7 +4690,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.chefHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
+    if (!tempRole && this.accessories.chefHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
       // Sculptural French chef toque with soft volumetric pleats & structured band!
       ctx.save();
       ctx.translate(0, topY + 2 * s);
@@ -4754,7 +4759,7 @@ class QiYuPet {
     }
 
     // ---- CHRISTMAS HEAD ACCESSORIES (Elf Hat, Reindeer Antlers, Rudolph Nose, Santa Beard) ----
-    if (this.accessories.elfHat && !this.sticksMonkOverride) {
+    if (this.accessories.elfHat && !tempRole) {
       ctx.save();
       ctx.translate(0, topY + 2 * s);
       // Pointy emerald green elf cone
@@ -4787,7 +4792,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.reindeerAntlers && !this.sticksMonkOverride) {
+    if (this.accessories.reindeerAntlers && !tempRole) {
       ctx.save();
       ctx.translate(0, topY + 3 * s);
       ctx.strokeStyle = '#7A4A28';
@@ -4807,7 +4812,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.reindeerNose && !this.sticksMonkOverride) {
+    if (this.accessories.reindeerNose && !tempRole) {
       // Glowing shiny red Rudolph nose right between eyes & mouth!
       const ny = topY + hh * 0.72;
       ctx.save();
@@ -4825,7 +4830,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.santaBeard && !this.sticksMonkOverride) {
+    if (this.accessories.santaBeard && !tempRole) {
       // Compact, fluffy Santa beard tucked cleanly below the mouth so clothes underneath stay clearly visible!
       const beardTop = mouthY + 6.5 * s;
       ctx.save();
@@ -4877,7 +4882,7 @@ class QiYuPet {
     }
 
     // Custom player-drawn Face & Head accessories (auto-compatible with BOTH legacy 220px & new 280px studio canvases!)
-    if (!this.sticksMonkOverride && this.customOutfits) {
+    if (!tempRole && this.customOutfits) {
       const faceImg = this.getCustomOutfitImage('face');
       if (faceImg) {
         ctx.save();
@@ -4902,11 +4907,11 @@ class QiYuPet {
     }
 
     // Detailed Sculpted Purple Mystic Witch Hat (during Fortune/Oracle OR worn from wardrobe!)
-    const showWitchHat = !this.sticksMonkOverride && (this.mysticFade > 0.01 || !!this.accessories.witchHat);
-    const hatFade = this.accessories.witchHat ? 1.0 : this.mysticFade;
+    const showWitchHat = !this.sticksMonkOverride && !this.accessories.vendorApron && (this.mysticFade > 0.01 || (!tempRole && !!this.accessories.witchHat));
+    const hatFade = (this.accessories.witchHat && !tempRole) ? 1.0 : this.mysticFade;
 
     // Festive Birthday Party Hat (auto-worn on user's birthday or Dec 2 QiYu birthday!)
-    if (this.birthdayHatOverride && !showWitchHat && !this.sticksMonkOverride) {
+    if (this.birthdayHatOverride && !showWitchHat && !tempRole) {
       ctx.save();
       ctx.translate(0, topY + 2 * s);
       ctx.rotate(-0.08 + Math.sin(this.time * 3.0) * 0.04);
@@ -5070,7 +5075,7 @@ class QiYuPet {
       ctx.fill();
 
       ctx.restore();
-    } else if (this.accessories.santaHat) {
+    } else if (!tempRole && this.accessories.santaHat) {
       ctx.save();
       ctx.translate(0, topY + 1 * s);
       ctx.rotate(0.08);
@@ -5091,7 +5096,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.doubleBuns) {
+    if (!tempRole && this.accessories.doubleBuns) {
       // Refined cute Chinese-style double space buns (双丸子头) nestled snugly on T-head corners!
       const sway = Math.sin(this.time * 3.6) * 2.4 * s;
       [-1, 1].forEach((side) => {
@@ -5146,7 +5151,7 @@ class QiYuPet {
       });
     }
 
-    if (this.accessories.cnyHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
+    if (!tempRole && this.accessories.cnyHat && !(this.mysticAura || this.mode === 'fortuneBox')) {
       // Upgraded Festive Chinese New Year Velvet Cap with plush cream fur trim & gold ingot medallion!
       ctx.save();
       ctx.translate(0, topY + 2 * s);
@@ -5203,7 +5208,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.headBow && !(this.mysticAura || this.mode === 'fortuneBox')) {
+    if (!tempRole && this.accessories.headBow && !(this.mysticAura || this.mode === 'fortuneBox')) {
       // Oversized cute satin ribbon bow on top of the T-head!
       ctx.save();
       ctx.translate(0, topY - 1 * s);
@@ -5234,7 +5239,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.crown && !(this.mysticAura || this.mode === 'fortuneBox')) {
+    if (!tempRole && this.accessories.crown && !(this.mysticAura || this.mode === 'fortuneBox')) {
       // Crisp royal gold crown perched cleanly on top of the T-head (100% visible on both light & dark desktops!)
       ctx.save();
       ctx.translate(0, topY - 1 * s);
@@ -5289,7 +5294,7 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (this.accessories.headphones) {
+    if (!tempRole && this.accessories.headphones) {
       // Sleek matte-charcoal & cream over-ear headphones straddling the T-head!
       ctx.save();
       // Headband arch
@@ -5321,16 +5326,20 @@ class QiYuPet {
       ctx.restore();
     }
 
-    if (!this.sticksMonkOverride) {
+    if (!tempRole || this.accessories.vendorApron) {
       this.drawRewardHeadAndFace(ctx, topY, eyeY, halfW, hh, s);
     }
+  }
+
+  isTempRoleActive() {
+    return !!(this.sticksMonkOverride || this.mysticAura || this.mysticFade > 0.05 || (this.accessories && this.accessories.vendorApron));
   }
 
   // =========================================================================
   // Achievement Milestone Reward Outfits — Head & Face (15 items)
   // =========================================================================
   drawRewardHeadAndFace(ctx, topY, eyeY, halfW, hh, s) {
-    const a = this.accessories;
+    const a = this.isTempRoleActive() ? { vendorApron: !!(this.accessories && this.accessories.vendorApron) } : this.accessories;
     const t = this.time || 0;
 
     // 1. 酷酷创可贴 (bandaid)
@@ -5929,7 +5938,7 @@ class QiYuPet {
   // Every outfit hugs QiYu's exact elastic spine (topPt / midPt / botPt) with custom silhouettes!
   // =========================================================================
   drawRewardTorsoOutfits(ctx, spine, s) {
-    const a = this.accessories;
+    const a = this.isTempRoleActive() ? { vendorApron: !!(this.accessories && this.accessories.vendorApron) } : this.accessories;
     if (!spine || !spine.samples) return;
     const topPt = spine.samples[10] || spine.samples[spine.samples.length - 1];
     const midPt = spine.samples[5] || spine.samples[Math.floor(spine.samples.length / 2)];
@@ -8199,39 +8208,42 @@ class QiYuPet {
 
   drawPeekTorsoOutfits(ctx, hipX, hipY, headX, headY, s) {
     const spine = this.computeElasticSpine(hipX, hipY, headX, headY, s);
-    if (this.accessories.monkRobe || this.sticksMonkOverride) {
+    const tempRole = this.isTempRoleActive();
+    if (this.sticksMonkOverride || (!tempRole && this.accessories.monkRobe)) {
       this.drawMonkRobe(ctx, hipX, hipY, headX, headY, s);
     }
     // Draw raised 6th leg for custom handheld UNDER all built-in & custom outfits!
-    if (!this.sticksMonkOverride) {
+    if (!tempRole) {
       this.drawCustomHandArm(ctx, spine, s);
     }
-    if (this.accessories.cnyTangzhuang && !this.sticksMonkOverride) {
+    if (this.accessories.cnyTangzhuang && !tempRole) {
       this.drawCnyTangzhuang(ctx, spine, s);
     }
-    if (this.accessories.santaOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.santaOutfit && !tempRole) {
       this.drawSantaOutfit(ctx, spine, s);
     }
-    if (this.accessories.elfOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.elfOutfit && !tempRole) {
       this.drawElfOutfit(ctx, spine, s);
     }
-    if (this.accessories.reindeerOnesie && !this.sticksMonkOverride) {
+    if (this.accessories.reindeerOnesie && !tempRole) {
       this.drawReindeerOnesie(ctx, spine, s);
     }
-    if (!this.sticksMonkOverride) {
+    if (!tempRole || this.accessories.vendorApron) {
       this.drawRewardTorsoOutfits(ctx, spine, s);
+    }
+    if (!tempRole) {
       this.drawCustomTorso(ctx, spine, s);
     }
-    if (this.accessories.maidOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.maidOutfit && !tempRole) {
       this.drawMaidOutfit(ctx, hipX, hipY, s, spine.halfBase);
     }
-    if (this.accessories.tie) {
+    if (!tempRole && this.accessories.tie) {
       this.drawTie(ctx, spine, s);
     }
-    if (this.accessories.bowTie) {
+    if (!tempRole && this.accessories.bowTie) {
       this.drawBowTie(ctx, spine, s);
     }
-    if (this.accessories.scarf) {
+    if (!tempRole && this.accessories.scarf) {
       this.drawScarf(ctx, spine, s);
     }
   }
@@ -8261,41 +8273,44 @@ class QiYuPet {
     // Temporarily disable isPinned so tentacles render cleanly in rotated lie-flat local space
     const prevPinned = this.isPinned;
     this.isPinned = false;
-    const hasMaid = !!(this.accessories.maidOutfit && !this.sticksMonkOverride);
+    const tempRole = this.isTempRoleActive();
+    const hasMaid = !!(this.accessories.maidOutfit && !tempRole);
 
     this.drawSquidTentacles(ctx, hipX, hipY, s, spine.halfBase, hasMaid ? 'inner' : 'all');
     this.drawElasticTorso(ctx, spine, hipX, hipY, s);
 
-    if (this.accessories.monkRobe || this.sticksMonkOverride) {
+    if (this.sticksMonkOverride || (!tempRole && this.accessories.monkRobe)) {
       this.drawMonkRobe(ctx, hipX, hipY, headX, headY, s);
     }
     // Draw raised 6th leg for custom handheld UNDER all built-in & custom outfits!
-    if (!this.sticksMonkOverride) {
+    if (!tempRole) {
       this.drawCustomHandArm(ctx, spine, s);
     }
-    if (this.accessories.cnyTangzhuang && !this.sticksMonkOverride) {
+    if (this.accessories.cnyTangzhuang && !tempRole) {
       this.drawCnyTangzhuang(ctx, spine, s);
     }
-    if (this.accessories.santaOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.santaOutfit && !tempRole) {
       this.drawSantaOutfit(ctx, spine, s);
     }
-    if (this.accessories.elfOutfit && !this.sticksMonkOverride) {
+    if (this.accessories.elfOutfit && !tempRole) {
       this.drawElfOutfit(ctx, spine, s);
     }
-    if (this.accessories.reindeerOnesie && !this.sticksMonkOverride) {
+    if (this.accessories.reindeerOnesie && !tempRole) {
       this.drawReindeerOnesie(ctx, spine, s);
     }
-    if (!this.sticksMonkOverride) {
+    if (!tempRole || this.accessories.vendorApron) {
       this.drawRewardTorsoOutfits(ctx, spine, s);
+    }
+    if (!tempRole) {
       this.drawCustomTorso(ctx, spine, s);
     }
     if (hasMaid) {
       this.drawMaidOutfit(ctx, hipX, hipY, s, spine.halfBase);
       this.drawSquidTentacles(ctx, hipX, hipY, s, spine.halfBase, 'outer');
     }
-    if (this.accessories.tie) this.drawTie(ctx, spine, s);
-    if (this.accessories.bowTie) this.drawBowTie(ctx, spine, s);
-    if (this.accessories.scarf) this.drawScarf(ctx, spine, s);
+    if (!tempRole && this.accessories.tie) this.drawTie(ctx, spine, s);
+    if (!tempRole && this.accessories.bowTie) this.drawBowTie(ctx, spine, s);
+    if (!tempRole && this.accessories.scarf) this.drawScarf(ctx, spine, s);
 
     this.isPinned = prevPinned;
 
