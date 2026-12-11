@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 264" fill="none">
+  <!-- Outer Swiss Industrial Shipping Stamp Frame -->
+  <rect x="10" y="10" width="300" height="244" rx="10" fill="#FFFFFF" stroke="#141210" stroke-width="6"/>
+  <!-- Top Express Micro Header -->
+  <g fill="#141210">
+    <!-- Left Speed Chevrons (Express Momentum) -->
+    <path d="M28 28 L37 35 L28 42" fill="none" stroke="#141210" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 28 L49 35 L40 42" fill="none" stroke="#141210" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right Mini Barcode Strip -->
+    <rect x="242" y="26" width="4" height="18"/>
+    <rect x="249" y="26" width="2" height="18"/>
+    <rect x="254" y="26" width="5" height="18"/>
+    <rect x="262" y="26" width="2" height="18"/>
+    <rect x="267" y="26" width="4" height="18"/>
+    <rect x="274" y="26" width="6" height="18"/>
+    <rect x="283" y="26" width="2" height="18"/>
+    <rect x="288" y="26" width="4" height="18"/>
+  </g>
+
+  <!-- Dynamic Express Speed Cuts on Left of QiYu -->
+  <g fill="#141210">
+    <rect x="28" y="76" width="30" height="5.5" rx="2.75"/>
+    <rect x="20" y="92" width="44" height="5.5" rx="2.75"/>
+    <rect x="34" y="108" width="26" height="5.5" rx="2.75"/>
+  </g>
+
+  <!-- Iconic Solid-Black QiYu T-Head & Torso Silhouette (Slightly Forward-Shifted for Speed) -->
+  <path d="M90 54 H252 C264 54 272 62 272 74 V110 C272 122 264 130 252 130 H226 C217 130 212 136 212 145 V202 H130 V145 C130 136 125 130 116 130 H90 C78 130 70 122 70 110 V74 C70 62 78 54 90 54 Z" fill="#141210"/>
+
+  <!-- Two Large Touching Vertical White Oval Eyes (Forward-Looking Pupils) -->
+  <ellipse cx="156" cy="94" rx="19" ry="24" fill="#FFFFFF"/>
+  <ellipse cx="190" cy="94" rx="19" ry="24" fill="#FFFFFF"/>
+  <ellipse cx="163" cy="96" rx="6.2" ry="9.2" fill="#141210"/>
+  <ellipse cx="197" cy="96" rx="6.2" ry="9.2" fill="#141210"/>
+
+  <!-- Signature White Oval Sausage Mouth (香肠嘴) with Dark Center Pill -->
+  <ellipse cx="171" cy="138" rx="22" ry="11.5" fill="#FFFFFF"/>
+  <rect x="157" y="135.2" width="28" height="5.6" rx="2.8" fill="#141210"/>
+
+  <!-- Bottom Industrial Divider + Footer -->
+  <line x1="10" y1="202" x2="310" y2="202" stroke="#141210" stroke-width="6"/>
+  <text x="28" y="236" fill="#141210" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="900" letter-spacing="1.6">QIYU EXPRESS · PRIORITY</text>
+  <!-- Crisp Express Arrow -->
+  <path d="M275 229 H294 M287 222 L294 229 L287 236" stroke="#141210" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

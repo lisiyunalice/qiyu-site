@@ -371,6 +371,59 @@
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 0;
     }
+    .event-banner-bg.express-art {
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(20, 18, 16, 0.04) 0px,
+          rgba(20, 18, 16, 0.04) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        linear-gradient(122deg, #E8C79B 0%, #D9AE78 52%, #C9965C 100%);
+      background-size: auto, cover;
+    }
+    .express-banner-card {
+      color: #18130F !important;
+      background: #DFB784 !important;
+    }
+    .express-banner-card .ev-tag {
+      background: #141210;
+      color: #FFFDF8;
+      border-color: #141210;
+      letter-spacing: 1.4px;
+    }
+    .express-banner-card h2 {
+      color: #141210 !important;
+    }
+    .express-banner-card p {
+      color: rgba(24, 19, 15, 0.80) !important;
+    }
+    .express-banner-card .ev-chip {
+      background: rgba(255, 253, 248, 0.72);
+      color: #1A1410;
+      border-color: rgba(20, 18, 16, 0.22);
+    }
+    .express-stamp-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .express-logo-stamp {
+      width: 172px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(40, 24, 10, 0.22);
+      transform: rotate(-2.5deg);
+      transition: transform 0.25s ease;
+      background: #FFFFFF;
+    }
+    .express-banner-card:hover .express-logo-stamp {
+      transform: rotate(0deg) scale(1.03);
+    }
     .event-banner-bg.workshop-art {
       background-image:
         radial-gradient(circle at 82% 38%, rgba(226, 90, 43, 0.42) 0%, rgba(226, 90, 43, 0) 52%),
@@ -1543,23 +1596,44 @@
           </button>
           <div class="event-carousel">
             <div class="event-track" id="event-track">
-              <!-- Slide 1: v1.6.0 Rewards, Daily Shop & SSR Collection -->
+              <!-- Slide 1: v1.6.2 QIYU EXPRESS Kraft Parcel & Waybill Banner -->
+              <div class="event-banner express-banner-card">
+                <div class="event-banner-bg express-art"></div>
+                <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(236, 206, 164, 0.92) 0%, rgba(224, 186, 138, 0.72) 56%, rgba(201, 150, 92, 0.16) 100%);"></div>
+                <div class="event-banner-content">
+                  <div class="ev-tag" id="banner-tag">QIYU EXPRESS · v1.6.2</div>
+                  <h2 id="banner-title">奇鱼速递正式开通 · 派你的奇鱼去朋友桌面送礼串门</h2>
+                  <p id="banner-desc">从背包或 DIY 衣橱挑一份礼物，派奇鱼穿着你现在的全套搭配出发！奇鱼留纸条离开 10 分钟，对方输入暗号收到物流短信，5 分钟后双鱼桌面互动签收并可顺便带话回礼。</p>
+                  <div class="ev-chips" id="banner-chips">
+                    <span class="ev-chip">暗号跨电脑送礼</span>
+                    <span class="ev-chip">穿你的穿搭上门</span>
+                    <span class="ev-chip">双鱼 5 种互动</span>
+                    <span class="ev-chip">带话与回礼转述</span>
+                  </div>
+                </div>
+                <div class="express-stamp-panel">
+                  <img class="express-logo-stamp" src="./assets/qiyu-express-logo.svg" alt="QIYU EXPRESS" />
+                  <a class="btn btn-primary" id="banner-cta" href="#download" style="background:#141210;border-color:#141210;color:#FFFDF8;">立即下载 v1.6.2</a>
+                </div>
+              </div>
+
+              <!-- Slide 2: v1.6.1 Rewards, Daily Shop & SSR Collection -->
               <div class="event-banner">
                 <div class="event-banner-bg" style="background:linear-gradient(135deg, #2B1B17 0%, #6A2C1D 45%, #D9822B 100%);"></div>
                 <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(24, 16, 13, 0.90) 0%, rgba(44, 24, 16, 0.68) 52%, rgba(82, 42, 18, 0.22) 100%);"></div>
                 <div class="event-banner-content">
-                  <div class="ev-tag" id="banner-tag">MAJOR UPDATE · v1.6.1</div>
-                  <h2 id="banner-title">奇鱼成就礼盒 &amp; T 币每日小卖部重磅上线</h2>
-                  <p id="banner-desc">阶段互动任务解锁整套叠穿装扮；每日木质货架上新丰富美食饮品、500 T币豪赌盲盒、限定发型与 SSR 流动彩虹药水/动态翅膀/新动作；每天下午 13:30 还有神秘小摊限时开张！</p>
-                  <div class="ev-chips" id="banner-chips">
-                    <span class="ev-chip">10 大阶段套装任务</span>
+                  <div class="ev-tag">REWARDS &amp; SHOP · 小卖部</div>
+                  <h2>奇鱼成就礼盒 &amp; T 币每日小卖部</h2>
+                  <p>15 大互动任务解锁整套叠穿装扮与零食道具；每日木质货架上新美食饮品、隐藏拉绳旺仔牛奶、500 T币豪赌盲盒与 SSR 炫光彩虹身/翅膀；每天 13:30 还有神秘小摊限时开张！</p>
+                  <div class="ev-chips">
+                    <span class="ev-chip">15 大阶段任务</span>
                     <span class="ev-chip">T 币木质货架小卖部</span>
-                    <span class="ev-chip">500 T币豪赌盲盒</span>
-                    <span class="ev-chip">SSR 彩虹身与翅膀</span>
+                    <span class="ev-chip">拉绳隐藏旺仔牛奶</span>
+                    <span class="ev-chip">13:30 限时小摊</span>
                   </div>
                 </div>
                 <div class="event-banner-action">
-                  <a class="btn btn-primary" id="banner-cta" href="#download">立即下载 v1.6.1</a>
+                  <a class="btn btn-primary" href="#download">立即下载 v1.6.2</a>
                 </div>
               </div>
 
@@ -1605,9 +1679,10 @@
             </div>
 
             <div class="event-carousel-dots" id="event-dots">
-              <button class="event-dot active" data-slide="0" type="button" aria-label="v1.6.0 成就与小卖部"></button>
-              <button class="event-dot" data-slide="1" type="button" aria-label="奇鱼服饰工坊"></button>
-              <button class="event-dot" data-slide="2" type="button" aria-label="奇遇 Friends"></button>
+              <button class="event-dot active" data-slide="0" type="button" aria-label="v1.6.2 奇鱼速递"></button>
+              <button class="event-dot" data-slide="1" type="button" aria-label="成就礼盒与小卖部"></button>
+              <button class="event-dot" data-slide="2" type="button" aria-label="奇鱼服饰工坊"></button>
+              <button class="event-dot" data-slide="3" type="button" aria-label="奇遇 Friends"></button>
             </div>
           </div>
           <button class="event-arrow next" id="event-next" type="button" aria-label="下一张">

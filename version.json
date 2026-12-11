@@ -1,9 +1,9 @@
 {
-  "version": "1.6.1",
-  "releasedAt": "2026-12-10",
-  "notes": "重磅大版本 v1.6.0：全新上线「奇鱼成就礼盒」阶段套装任务与彩虹礼盒气泡、「奇鱼每日小卖部」木质货架（丰富美食饮品 + 500 T币豪赌盲盒 + 限定发型/染色/SSR翅膀与新动作）、每日 13:30 限时小摊活动、背包拖拽喂食卡通反应、海绵拖拽擦澡与开心吐 T 币！",
+  "version": "1.6.2",
+  "releasedAt": "2026-12-11",
+  "notes": "全新上线「奇鱼速递」跨电脑送礼串门：从背包或 DIY 衣橱挑礼打包，奇鱼留纸条离开 10 分钟、穿你的搭配扛印章快递箱上门，与对方奇鱼触发 5 种趣味互动并支持带话回礼；同步升级 15 项任务、临时角色自动暂脱还原与精简右键渐进菜单！",
   "mac": {
-    "version": "1.6.1",
+    "version": "1.6.2",
     "zipUrl": "https://qiyu.bugevil.asia/downloads/qiyu-mac-update.zip",
     "dmgUrl": "https://qiyu.bugevil.asia/downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg",
     "fallbackZipUrl": "https://qiyu-bugevil.netlify.app/downloads/qiyu-mac-update.zip"
@@ -15,18 +15,31 @@
     "fallbackInstallerUrl": "https://qiyu-bugevil.netlify.app/downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe"
   },
   "banner": {
-    "tag": "MAJOR UPDATE · v1.6.1",
-    "title": "奇鱼成就礼盒 & T 币每日小卖部重磅上线",
-    "desc": "阶段互动任务解锁整套叠穿装扮；每日木质货架上新丰富美食饮品、500 T币豪赌盲盒、限定发型与 SSR 流动彩虹药水/动态翅膀/新动作；每天下午 13:30 还有神秘小摊限时开张！",
-    "chips": ["10 大阶段套装任务", "T 币木质货架小卖部", "500 T币豪赌盲盒", "SSR 彩虹身与翅膀"],
-    "ctaText": "立即下载 v1.6.1",
+    "tag": "QIYU EXPRESS · v1.6.2",
+    "title": "奇鱼速递正式开通 · 派你的奇鱼去朋友桌面送礼串门",
+    "desc": "从背包或 DIY 衣橱可视化挑一份礼物，派奇鱼穿着你现在的全套搭配出发！奇鱼留纸条离开 10 分钟，对方输入暗号收到物流短信，5 分钟后双鱼桌面互动签收并可顺便带话回礼。",
+    "chips": ["暗号跨电脑送礼", "穿你的穿搭上门", "双鱼 5 种互动", "带话与回礼转述"],
+    "ctaText": "立即下载 v1.6.2",
     "ctaHref": "#download"
   },
   "changelog": [
     {
+      "version": "1.6.2",
+      "date": "2026-12-11",
+      "tag": "最新",
+      "macDmg": "./downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg",
+      "winExe": "./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe",
+      "winZip": "./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%85%8D%E5%AE%89%E8%A3%85%E7%89%88-x64.zip",
+      "highlights": [
+        "全新上线「奇鱼速递」好友串门互送：右键 → 聊天与串门 → 奇鱼速递，可视化从背包或 DIY 衣橱挑礼打包生成短暗号（如 QIYU-A3F9）；奇鱼留手写纸条离开 10 分钟，对方输入暗号收到「奇鱼物流短信」，5 分钟后穿着你当前全套穿搭的奇鱼扛着 QIYU EXPRESS 印章牛皮纸箱上门，触发拍手/打招呼/鞠躬/笑一笑/跳舞 5 种双鱼互动，并支持带话与可视化回礼，5 分钟后归来转述",
+        "成就礼盒扩充至 15 项清晰任务：修复甩飞乌球计数，明确每项任务计次规则，新增甩飞乌球、投喂品鉴、海绵搓澡、小卖部剁手、猜词挑战 5 项任务，奖励覆盖 T 币、美食饮品与限定染色药水",
+        "多项体验打磨：进入塔罗女巫/灵签大师/13:30 小贩等临时角色时自动暂脱其他衣物并在结束后完整还原；DIY 起名与署名移至试穿确认步并增加必填高亮提示；本地未上传服饰支持一键重试发布；右键菜单重组为更清爽的渐进式分组；官网工坊支持展开且限定 5 行内滚动；修复 Windows 版本比对死循环"
+      ]
+    },
+    {
       "version": "1.6.1",
       "date": "2026-12-10",
-      "tag": "最新",
+      "tag": "历史",
       "macDmg": "./downloads/%E5%A5%87%E9%B1%BC-macOS-%E9%80%9A%E7%94%A8%E8%BD%BB%E9%87%8F%E7%89%88.dmg",
       "winExe": "./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%AE%89%E8%A3%85%E7%89%88-x64.exe",
       "winZip": "./downloads/%E5%A5%87%E9%B1%BC-Windows-%E8%BD%BB%E9%87%8F%E5%85%8D%E5%AE%89%E8%A3%85%E7%89%88-x64.zip",
