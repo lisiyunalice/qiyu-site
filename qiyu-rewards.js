@@ -2228,6 +2228,29 @@
       });
     }
     window.__qiyuRefreshDossier = renderDossier;
+    window.__qiyuRewardsApi = {
+      getBagItems: () => (rState.bag || []).filter((b) => b && b.qty > 0).map((b) => {
+        const meta = ALL_ITEMS.find((x) => x.id === b.id);
+        return meta ? { id: b.id, qty: b.qty, name: meta.name, type: meta.type, meta } : null;
+      }).filter(Boolean),
+      consumeBagItem: (id, qty = 1) => {
+        const entry = (rState.bag || []).find((b) => b.id === id);
+        if (!entry || entry.qty < qty) return false;
+        entry.qty -= qty;
+        if (entry.qty <= 0) rState.bag = rState.bag.filter((b) => b !== entry);
+        persist();
+        renderBag();
+        return true;
+      },
+      addBagItemById: (id, qty = 1) => {
+        const meta = ALL_ITEMS.find((x) => x.id === id);
+        if (!meta) return false;
+        addBagItem(meta, qty);
+        return true;
+      },
+      getBodyDye: () => rState.bodyDye || null,
+      getItemMeta: (id) => ALL_ITEMS.find((x) => x.id === id) || null,
+    };
 
     syncCareDom();
     renderQuests();
