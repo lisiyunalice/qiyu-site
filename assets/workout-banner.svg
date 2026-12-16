@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF4EC"/>
+      <stop offset="58%" stop-color="#F8EFE4"/>
+      <stop offset="100%" stop-color="#F2E7D9"/>
+    </linearGradient>
+    <linearGradient id="holdBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E35224" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E35224" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="holdBarMint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A9B7F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4A9B7F" stop-opacity="0.44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Editorial Paper Background -->
+  <rect width="1200" height="340" fill="url(#bgGrad)"/>
+
+  <!-- Soft Abstract Geometric Backdrop Shapes (Right Half) -->
+  <circle cx="840" cy="175" r="145" fill="#FDE7DC" opacity="0.65"/>
+  <circle cx="1010" cy="95" r="78" fill="#DFEFE8" opacity="0.62"/>
+  <circle cx="715" cy="275" r="56" fill="#FCECD8" opacity="0.72"/>
+
+  <!-- Subtle Rhythm-Game Lanes behind QiYu (Right-Center, clear of left text & right CTA) -->
+  <g transform="translate(650, 26)">
+    <!-- Left Rhythm Lane -->
+    <rect x="0" y="0" width="54" height="288" rx="16" fill="#EFE4D7" opacity="0.82"/>
+    <rect x="9" y="34" width="36" height="12" rx="6" fill="#2A2522" opacity="0.8"/>
+    <rect x="11" y="76" width="32" height="10" rx="5" fill="#FAF4EC" stroke="#7A6D64" stroke-width="2"/>
+    <!-- Hold Ribbon -->
+    <rect x="13" y="118" width="28" height="72" rx="9" fill="url(#holdBar)" stroke="#E35224" stroke-width="1.8"/>
+    <rect x="9" y="182" width="36" height="13" rx="6.5" fill="#E35224"/>
+    <rect x="14" y="114" width="26" height="7" rx="3.5" fill="#E35224"/>
+    <!-- Hit Line -->
+    <line x1="8" y1="242" x2="46" y2="242" stroke="#E35224" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Right Rhythm Lane -->
+    <g transform="translate(274, 0)">
+      <rect x="0" y="0" width="54" height="288" rx="16" fill="#EFE4D7" opacity="0.82"/>
+      <rect x="13" y="28" width="28" height="62" rx="9" fill="url(#holdBarMint)" stroke="#4A9B7F" stroke-width="1.8"/>
+      <rect x="9" y="82" width="36" height="13" rx="6.5" fill="#4A9B7F"/>
+      <rect x="14" y="24" width="26" height="7" rx="3.5" fill="#4A9B7F"/>
+      <rect x="9" y="138" width="36" height="12" rx="6" fill="#2A2522" opacity="0.8"/>
+      <rect x="11" y="176" width="32" height="10" rx="5" fill="#FAF4EC" stroke="#7A6D64" stroke-width="2"/>
+      <rect x="9" y="218" width="36" height="12" rx="6" fill="#E35224"/>
+      <line x1="8" y1="242" x2="46" y2="242" stroke="#4A9B7F" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Authentic Flat-Vector Sporty QiYu (Exact Official Proportions, Lineless!) -->
+  <g transform="translate(814, 174)">
+    <!-- Soft Ground Shadow -->
+    <ellipse cx="0" cy="112" rx="54" ry="8" fill="#2A2522" opacity="0.08"/>
+
+    <!-- Minimalist Office Stool Behind QiYu -->
+    <path d="M-38 36 H38 M0 36 V102 M-26 102 H26" stroke="#CFC3B8" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- QiYu's 6 Coral-Orange Tentacles (2 raised joyfully like wings/stretch + 4 lively legs below!) -->
+    <!-- Back 2 inner legs -->
+    <path d="M-11 24 Q-13 62 -15 98" stroke="#C84218" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M11 24 Q13 62 15 98" stroke="#C84218" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Front 2 outer legs (one happily lifted!) -->
+    <path d="M-21 22 Q-28 60 -24 100" stroke="#E35224" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M21 22 Q44 46 68 24" stroke="#E35224" stroke-width="8.5" stroke-linecap="round"/>
+
+    <!-- 2 Raised Cheerful Wing/Stretch Tentacle Arms -->
+    <path d="M-24 -8 Q-58 -6 -76 -38" stroke="#E35224" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M24 -8 Q58 -6 76 -38" stroke="#E35224" stroke-width="8.5" stroke-linecap="round"/>
+
+    <!-- QiYu Official T-Shaped Body + Wide Rounded Head (Lineless Flat Coral-Orange!) -->
+    <rect x="-46" y="-88" width="92" height="44" rx="18" fill="#E35224"/>
+    <rect x="-24" y="-52" width="48" height="82" rx="14" fill="#E35224"/>
+
+    <!-- Sporty Mint-White Sweatband Across Forehead -->
+    <rect x="-45" y="-81" width="90" height="10" rx="5" fill="#4A9B7F"/>
+    <rect x="-44" y="-77.5" width="88" height="3" rx="1.5" fill="#FFFDF8"/>
+
+    <!-- Soft Rosy Blush Cheeks -->
+    <ellipse cx="-29" cy="-53" rx="7.5" ry="4.2" fill="#FF9885" opacity="0.8"/>
+    <ellipse cx="29" cy="-53" rx="7.5" ry="4.2" fill="#FF9885" opacity="0.8"/>
+
+    <!-- Iconic Big Touching Vertical White Oval Eyes -->
+    <ellipse cx="-10.5" cy="-61" rx="10.5" ry="13.5" fill="#FFFFFF"/>
+    <ellipse cx="10.5" cy="-61" rx="10.5" ry="13.5" fill="#FFFFFF"/>
+    <!-- Expressive Black Oval Pupils -->
+    <ellipse cx="-8.5" cy="-61" rx="4.2" ry="6.4" fill="#1D1917"/>
+    <ellipse cx="12.5" cy="-61" rx="4.2" ry="6.4" fill="#1D1917"/>
+    <!-- Tiny Crisp Eye Highlights -->
+    <circle cx="-10.2" cy="-64" r="1.8" fill="#FFFFFF"/>
+    <circle cx="10.8" cy="-64" r="1.8" fill="#FFFFFF"/>
+
+    <!-- Iconic White Sausage Mouth -->
+    <rect x="-14" y="-43" width="28" height="10.5" rx="5.25" fill="#FFFFFF"/>
+    <line x1="-7" y1="-37.75" x2="7" y2="-37.75" stroke="#1D1917" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Playful Motion Lines & Music Notes -->
+    <g stroke="#E35224" stroke-width="2.4" stroke-linecap="round" opacity="0.72">
+      <path d="M-86 -52 L-96 -60 M-90 -36 L-102 -38 M-82 -22 L-92 -18"/>
+      <path d="M86 -52 L96 -60 M90 -36 L102 -38 M82 -22 L92 -18"/>
+    </g>
+    <!-- Cute Floating Eighth Note -->
+    <g transform="translate(64, -104)" fill="#4A9B7F">
+      <circle cx="0" cy="14" r="5"/>
+      <circle cx="16" cy="10" r="5"/>
+      <path d="M4 14 V-2 L20 -6 V10" stroke="#4A9B7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g transform="translate(-88, -96)" fill="#E35224" opacity="0.85">
+      <circle cx="0" cy="12" r="4.2"/>
+      <path d="M3.5 12 V-4 L13 -1" stroke="#E35224" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+</svg>
