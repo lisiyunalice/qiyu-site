@@ -3268,7 +3268,7 @@ class QiYuPet {
         // Always use ONLY the 2 outer legs for typing, leaving 4 legs standing cleanly below!
         liftedLegs.add(0);
         liftedLegs.add(5);
-      } else if (this.mode === 'skeptical' || this.mode === 'heart' || this.mode === 'fortuneBox' || this.sticksMonkOverride || this.jr.active) {
+      } else if (this.mode === 'skeptical' || this.mode === 'heart' || this.mode === 'fortuneBox' || this.sticksMonkOverride || this.jr.active || this.carryingParcel) {
         liftedLegs.add(0);
         liftedLegs.add(5);
       } else if (this.mode === 'offwork' || this.chatState === 'thinking') {
@@ -6811,6 +6811,7 @@ class QiYuPet {
       this.typingBlend > 0.05 ||
       this.mode === 'skeptical' ||
       this.mode === 'heart' ||
+      this.carryingParcel ||
       this.mode === 'fortuneBox' ||
       this.mode === 'offwork' ||
       this.mode === 'cocktail' ||
