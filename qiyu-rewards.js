@@ -1589,7 +1589,7 @@
 
       // Anchor 3-line floating micro-bars cleanly BESIDE QiYu (never overlapping head/body!), ONLY on hover, 100% click-through!
       if (microCareEl) {
-        const canShow = rState.careEnabled !== false && !pet.jr.active && pet.boxBlend < 0.2 && (petHoveredForCare || spongeMode || foodHoveringQiYu);
+        const canShow = rState.careEnabled !== false && !pet.__expressAway && !pet.jr.active && pet.boxBlend < 0.2 && (petHoveredForCare || spongeMode || foodHoveringQiYu);
         microCareEl.classList.toggle('visible', canShow);
         if (canShow) {
           const head = typeof pet.getHeadWorldPos === 'function' ? pet.getHeadWorldPos() : { x: pet.x, y: pet.y - 135 * s };

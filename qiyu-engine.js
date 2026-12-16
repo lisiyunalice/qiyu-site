@@ -8703,3 +8703,6 @@ class QiYuPet {
     ctx.restore();
   }
 }
+if (typeof window !== 'undefined') {
+  window.QiYuPet = QiYuPet;
+}
