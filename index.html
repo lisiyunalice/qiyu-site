@@ -383,6 +383,32 @@
         linear-gradient(122deg, #E8C79B 0%, #D9AE78 52%, #C9965C 100%);
       background-size: auto, cover;
     }
+    .workout-banner-card {
+      color: #221C18 !important;
+      background: #FAF5EE !important;
+    }
+    .event-banner-bg.workout-art {
+      background-image: url('./assets/workout-banner.jpg');
+      background-size: cover;
+      background-position: right center;
+    }
+    .workout-banner-card .ev-tag {
+      background: #E35224;
+      color: #FFFDF8;
+      border-color: #E35224;
+      letter-spacing: 1.4px;
+    }
+    .workout-banner-card h2 {
+      color: #201A16 !important;
+    }
+    .workout-banner-card p {
+      color: rgba(32, 26, 22, 0.78) !important;
+    }
+    .workout-banner-card .ev-chip {
+      background: rgba(255, 253, 248, 0.85);
+      color: #2A231E;
+      border-color: rgba(227, 82, 36, 0.24);
+    }
     .express-banner-card {
       color: #18130F !important;
       background: #DFB784 !important;
@@ -1591,15 +1617,35 @@
           </button>
           <div class="event-carousel">
             <div class="event-track" id="event-track">
-              <!-- Slide 1: v1.6.2 QIYU EXPRESS Kraft Parcel & Waybill Banner -->
+              <!-- Slide 1: v1.6.3 Desk Micro-Workout Banner (Sporty QiYu Background!) -->
+              <div class="event-banner workout-banner-card">
+                <div class="event-banner-bg workout-art"></div>
+                <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(250, 245, 238, 0.96) 0%, rgba(250, 245, 238, 0.86) 44%, rgba(250, 245, 238, 0.14) 72%, rgba(250, 245, 238, 0) 100%);"></div>
+                <div class="event-banner-content">
+                  <div class="ev-tag" id="banner-tag">DESK WORKOUT · v1.6.3</div>
+                  <h2 id="banner-title">做点小运动上线 · 跟着奇鱼在工位悄悄动一动</h2>
+                  <p id="banner-desc">右键「放松与效率 → 做点小运动」开启 9 种工位音游跟练！每种动作独立配乐、三档节奏密度、单双脚与保持长条编排，还有每日 17:00 运动提醒与 11 项 T 币运动成就等你打卡。</p>
+                  <div class="ev-chips" id="banner-chips">
+                    <span class="ev-chip">9 种工位音游跟练</span>
+                    <span class="ev-chip">9 首独立配乐</span>
+                    <span class="ev-chip">17:00 每日提醒</span>
+                    <span class="ev-chip">11 项运动 T 币成就</span>
+                  </div>
+                </div>
+                <div class="event-banner-action">
+                  <a class="btn btn-primary" id="banner-cta" href="#download">立即下载 v1.6.3</a>
+                </div>
+              </div>
+
+              <!-- Slide 2: v1.6.2 QIYU EXPRESS Kraft Parcel & Waybill Banner -->
               <div class="event-banner express-banner-card">
                 <div class="event-banner-bg express-art"></div>
                 <div class="event-banner-mask" style="background:linear-gradient(96deg, rgba(236, 206, 164, 0.92) 0%, rgba(224, 186, 138, 0.72) 56%, rgba(201, 150, 92, 0.16) 100%);"></div>
                 <div class="event-banner-content">
-                  <div class="ev-tag" id="banner-tag">QIYU EXPRESS · v1.6.2</div>
-                  <h2 id="banner-title">奇鱼速递正式开通 · 派你的奇鱼去朋友桌面送礼串门</h2>
-                  <p id="banner-desc">从背包或 DIY 衣橱挑一份礼物，派奇鱼穿着你现在的全套搭配出发！奇鱼留纸条离开 10 分钟，对方输入暗号收到物流短信，5 分钟后双鱼桌面互动签收并可顺便带话回礼。</p>
-                  <div class="ev-chips" id="banner-chips">
+                  <div class="ev-tag">QIYU EXPRESS · v1.6.2</div>
+                  <h2>奇鱼速递正式开通 · 派你的奇鱼去朋友桌面送礼串门</h2>
+                  <p>从背包或 DIY 衣橱挑一份礼物，派奇鱼穿着你现在的全套搭配出发！奇鱼留纸条离开 10 分钟，对方输入暗号收到物流短信，5 分钟后双鱼桌面互动签收并可顺便带话回礼。</p>
+                  <div class="ev-chips">
                     <span class="ev-chip">暗号跨电脑送礼</span>
                     <span class="ev-chip">穿你的穿搭上门</span>
                     <span class="ev-chip">双鱼 5 种互动</span>
@@ -1608,7 +1654,7 @@
                 </div>
                 <div class="express-stamp-panel">
                   <img class="express-logo-stamp" src="./assets/qiyu-express-logo.svg" alt="QIYU EXPRESS" />
-                  <a class="btn btn-primary" id="banner-cta" href="#download" style="background:#141210;border-color:#141210;color:#FFFDF8;">立即下载 v1.6.2</a>
+                  <a class="btn btn-primary" href="#download" style="background:#141210;border-color:#141210;color:#FFFDF8;">立即下载 v1.6.3</a>
                 </div>
               </div>
 
@@ -1674,10 +1720,11 @@
             </div>
 
             <div class="event-carousel-dots" id="event-dots">
-              <button class="event-dot active" data-slide="0" type="button" aria-label="v1.6.2 奇鱼速递"></button>
-              <button class="event-dot" data-slide="1" type="button" aria-label="成就礼盒与小卖部"></button>
-              <button class="event-dot" data-slide="2" type="button" aria-label="奇鱼服饰工坊"></button>
-              <button class="event-dot" data-slide="3" type="button" aria-label="奇遇 Friends"></button>
+              <button class="event-dot active" data-slide="0" type="button" aria-label="v1.6.3 做点小运动"></button>
+              <button class="event-dot" data-slide="1" type="button" aria-label="v1.6.2 奇鱼速递"></button>
+              <button class="event-dot" data-slide="2" type="button" aria-label="成就礼盒与小卖部"></button>
+              <button class="event-dot" data-slide="3" type="button" aria-label="奇鱼服饰工坊"></button>
+              <button class="event-dot" data-slide="4" type="button" aria-label="奇遇 Friends"></button>
             </div>
           </div>
           <button class="event-arrow next" id="event-next" type="button" aria-label="下一张">

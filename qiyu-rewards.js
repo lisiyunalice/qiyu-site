@@ -158,6 +158,116 @@
         { target: 3, unit: '次', acc: 'devilHorns', name: '叛逆小恶魔角', cat: '头饰' },
       ],
     },
+    {
+      id: 'workout_total',
+      title: '工位微运动！每天悄悄动一动',
+      desc: '每完整跟练完成 1 次工位小运动计 1 次，领取丰厚 T 币健康补贴',
+      stages: [
+        { target: 1, unit: '次', acc: null, coins: 40, name: '40 T币 热身补贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 律动奖金', cat: 'T币' },
+        { target: 20, unit: '次', acc: null, coins: 280, name: '280 T币 工位健身大奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_hard',
+      title: '燃脂节奏王！高密律动挑战',
+      desc: '在「燃脂」难度完整完成小运动计 1 次，赢取高额 T 币奖励',
+      stages: [
+        { target: 1, unit: '次', acc: null, coins: 60, name: '60 T币 燃脂首胜', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 160, name: '160 T币 节奏大师奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 350, name: '350 T币 终极燃脂奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_leg_raise',
+      title: '悄悄抬腿！桌下隐形马甲线',
+      desc: '完整跟练「悄悄抬腿」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 抬腿津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 抬腿达人奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 桌下卷王奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_seated_march',
+      title: '工位小踏步！坐着也能走万步',
+      desc: '完整跟练「工位小踏步」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 踏步津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 步数达人奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 暴走工位奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_leg_open_close',
+      title: '腿开合大师！轻松告别久坐僵',
+      desc: '完整跟练「腿开合」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 开合津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 舒展达人奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 轻盈大师奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_heel_raise',
+      title: '踮脚尖达人！小腿循环小马达',
+      desc: '完整跟练「踮脚尖」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 踮脚津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 芭蕾小腿奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 循环冠军奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_ankle_pump',
+      title: "Let's 绷脚尖！脚踝泵血专家",
+      desc: "完整跟练「Let's 绷脚尖」计 1 次，收获专属 T 币奖励",
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 绷脚津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 踝泵达人奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 活力泵血奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_toe_grip',
+      title: '脚趾抠地！社恐也能抠出大别墅',
+      desc: '完整跟练「脚趾抠地」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 抠地津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 三室一厅奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 海景别墅奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_hand_open_close',
+      title: '十指抓抓乐！告别鼠标手',
+      desc: '完整跟练「十指抓抓乐」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 护手津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 灵巧手指奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 键盘飞手奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_back_open',
+      title: '大鹏展翅！拯救打工人圆肩驼背',
+      desc: '完整跟练「大鹏展翅」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 40, name: '40 T币 开背津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 100, name: '100 T币 挺拔体态奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 240, name: '240 T币 展翅高飞奖', cat: 'T币' },
+      ],
+    },
+    {
+      id: 'workout_kegel',
+      title: '偷偷提肛！深藏不露的工位绝学',
+      desc: '完整跟练「偷偷提肛」计 1 次，收获专属 T 币奖励',
+      stages: [
+        { target: 2, unit: '次', acc: null, coins: 50, name: '50 T币 隐秘津贴', cat: 'T币' },
+        { target: 5, unit: '次', acc: null, coins: 120, name: '120 T币 深藏不露奖', cat: 'T币' },
+        { target: 15, unit: '次', acc: null, coins: 280, name: '280 T币 工位绝学奖', cat: 'T币' },
+      ],
+    },
   ];
 
   function todayStr() {
