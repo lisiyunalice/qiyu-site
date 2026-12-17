@@ -540,22 +540,31 @@
       const [fr, fg, fb, fa] = this._hexToRgba(this.color);
       if (tr === fr && tg === fg && tb === fb && ta === fa) return;
 
-      const tol = 36;
-      const match = (i) => (
-        Math.abs(d[i] - tr) <= tol &&
-        Math.abs(d[i + 1] - tg) <= tol &&
-        Math.abs(d[i + 2] - tb) <= tol &&
-        Math.abs(d[i + 3] - ta) <= tol
-      );
+      const fillingTransparent = ta < 20;
+      const tol = 38;
+      const match = (i) => {
+        if (fillingTransparent) {
+          return d[i + 3] < 48;
+        }
+        return (
+          Math.abs(d[i] - tr) <= tol &&
+          Math.abs(d[i + 1] - tg) <= tol &&
+          Math.abs(d[i + 2] - tb) <= tol &&
+          Math.abs(d[i + 3] - ta) <= tol
+        );
+      };
 
       const visited = new Uint8Array(w * h);
+      const filledPixels = [];
       const stack = [sx, sy];
       visited[sy * w + sx] = 1;
 
       while (stack.length > 0) {
         const cy = stack.pop();
         const cx = stack.pop();
-        const i = (cy * w + cx) * 4;
+        const pIdx = cy * w + cx;
+        filledPixels.push(pIdx);
+        const i = pIdx * 4;
         d[i] = fr; d[i + 1] = fg; d[i + 2] = fb; d[i + 3] = fa;
 
         if (cx > minX && this._pointInSafeShape(cx - 1, cy)) {
@@ -575,6 +584,80 @@
           if (!visited[ni] && match(ni * 4)) { visited[ni] = 1; stack.push(cx, cy + 1); }
         }
       }
+
+      // Seamless Anti-Alias Fringe Trap (2-pass under-stroke composite):
+      // Eliminates 1px white/transparent gaps around anti-aliased brush outlines!
+      const ring1 = [];
+      const seenRing = new Uint8Array(w * h);
+      const dirs8 = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+      for (let k = 0; k < filledPixels.length; k++) {
+        const p = filledPixels[k];
+        const px = p % w;
+        const py = (p - px) / w;
+        for (let di = 0; di < 8; di++) {
+          const nx = px + dirs8[di][0];
+          const ny = py + dirs8[di][1];
+          if (nx < minX || nx > maxX || ny < minY || ny > maxY) continue;
+          const np = ny * w + nx;
+          if (visited[np] || seenRing[np]) continue;
+          if (!this._pointInSafeShape(nx, ny)) continue;
+          seenRing[np] = 1;
+          ring1.push(np);
+        }
+      }
+
+      const ring2Candidates = [];
+      for (let k = 0; k < ring1.length; k++) {
+        const np = ring1[k];
+        const i = np * 4;
+        const sa = d[i + 3];
+        if (sa < 252) {
+          // Composite fill color UNDERNEATH semi-transparent anti-aliased stroke pixel (dst-over)
+          const a = sa / 255;
+          const inv = 1 - a;
+          d[i] = Math.round(d[i] * a + fr * inv);
+          d[i + 1] = Math.round(d[i + 1] * a + fg * inv);
+          d[i + 2] = Math.round(d[i + 2] * a + fb * inv);
+          d[i + 3] = 255;
+          if (sa < 160) ring2Candidates.push(np);
+        } else if (!fillingTransparent) {
+          // If opaque fringe pixel was blended with the old target color, softly close the seam
+          const dist = Math.abs(d[i] - tr) + Math.abs(d[i + 1] - tg) + Math.abs(d[i + 2] - tb);
+          if (dist < 165) {
+            const blend = 0.55;
+            d[i] = Math.round(d[i] * (1 - blend) + fr * blend);
+            d[i + 1] = Math.round(d[i + 1] * (1 - blend) + fg * blend);
+            d[i + 2] = Math.round(d[i + 2] * (1 - blend) + fb * blend);
+          }
+        }
+      }
+
+      // Second micro-pass for diagonal anti-aliased stroke corners
+      for (let k = 0; k < ring2Candidates.length; k++) {
+        const p = ring2Candidates[k];
+        const px = p % w;
+        const py = (p - px) / w;
+        for (let di = 0; di < 4; di++) {
+          const nx = px + dirs8[di][0];
+          const ny = py + dirs8[di][1];
+          if (nx < minX || nx > maxX || ny < minY || ny > maxY) continue;
+          const np = ny * w + nx;
+          if (visited[np] || seenRing[np]) continue;
+          if (!this._pointInSafeShape(nx, ny)) continue;
+          seenRing[np] = 1;
+          const i = np * 4;
+          const sa = d[i + 3];
+          if (sa > 0 && sa < 235) {
+            const a = sa / 255;
+            const inv = 1 - a;
+            d[i] = Math.round(d[i] * a + fr * inv);
+            d[i + 1] = Math.round(d[i + 1] * a + fg * inv);
+            d[i + 2] = Math.round(d[i + 2] * a + fb * inv);
+            d[i + 3] = 255;
+          }
+        }
+      }
+
       this.drawCtx.putImageData(img, 0, 0);
       this._pushHistory();
       this.onChange(this.getDataUrl());
@@ -585,12 +668,12 @@
       if (!parent || this._shapeBar) return;
       const bar = document.createElement('div');
       bar.style.cssText = [
-        'position:absolute', 'bottom:6px', 'left:50%', 'transform:translateX(-50%)',
-        'z-index:13', 'display:none', 'align-items:center', 'gap:5px',
-        'padding:4px 7px', 'border-radius:999px',
-        'background:rgba(27,22,19,0.88)', 'color:#FFFDF8',
+        'position:relative', 'margin:6px auto 0',
+        'z-index:13', 'display:none', 'align-items:center', 'justify-content:center', 'gap:5px',
+        'padding:5px 9px', 'border-radius:999px', 'width:fit-content', 'max-width:100%',
+        'background:rgba(27,22,19,0.92)', 'color:#FFFDF8',
         'font-size:11px', 'font-weight:700', 'white-space:nowrap',
-        'box-shadow:0 6px 18px rgba(14,18,20,0.3)', 'backdrop-filter:blur(6px)'
+        'box-shadow:0 4px 12px rgba(14,18,20,0.18)', 'flex-wrap:wrap'
       ].join(';');
       bar.innerHTML = `
         <span style="opacity:0.86;padding:0 2px;">拖动移动 · 右下角旋转缩放</span>
@@ -614,7 +697,11 @@
         e.stopPropagation();
         this.cancelActiveShape();
       });
-      parent.appendChild(bar);
+      if (parent.parentElement) {
+        parent.parentElement.insertBefore(bar, parent.nextSibling);
+      } else {
+        parent.appendChild(bar);
+      }
       this._shapeBar = bar;
     }
 
@@ -624,7 +711,7 @@
         this._shapeBar.style.display = 'none';
         return;
       }
-      this._shapeBar.style.display = 'inline-flex';
+      this._shapeBar.style.display = 'flex';
       const fillBtn = this._shapeBar.querySelector('[data-sh="fill"]');
       if (fillBtn) {
         fillBtn.style.display = this.activeShape.type === 'line' ? 'none' : 'inline-block';
@@ -850,12 +937,12 @@
       if (!parent || this._penBar) return;
       const bar = document.createElement('div');
       bar.style.cssText = [
-        'position:absolute', 'bottom:6px', 'left:50%', 'transform:translateX(-50%)',
-        'z-index:12', 'display:none', 'align-items:center', 'gap:5px',
-        'padding:4px 7px', 'border-radius:999px',
-        'background:rgba(27,22,19,0.86)', 'color:#FFFDF8',
+        'position:relative', 'margin:6px auto 0',
+        'z-index:12', 'display:none', 'align-items:center', 'justify-content:center', 'gap:5px',
+        'padding:5px 9px', 'border-radius:999px', 'width:fit-content', 'max-width:100%',
+        'background:rgba(27,22,19,0.92)', 'color:#FFFDF8',
         'font-size:11px', 'font-weight:700', 'white-space:nowrap',
-        'box-shadow:0 6px 18px rgba(14,18,20,0.28)', 'backdrop-filter:blur(6px)'
+        'box-shadow:0 4px 12px rgba(14,18,20,0.18)', 'flex-wrap:wrap'
       ].join(';');
       bar.innerHTML = `
         <span data-p="hint" style="opacity:0.88;padding:0 3px;">点画布加锚点</span>
@@ -880,7 +967,11 @@
         e.stopPropagation();
         this.cancelPenShape();
       });
-      parent.appendChild(bar);
+      if (parent.parentElement) {
+        parent.parentElement.insertBefore(bar, parent.nextSibling);
+      } else {
+        parent.appendChild(bar);
+      }
       this._penBar = bar;
     }
 
@@ -890,7 +981,7 @@
         this._penBar.style.display = 'none';
         return;
       }
-      this._penBar.style.display = 'inline-flex';
+      this._penBar.style.display = 'flex';
       const hint = this._penBar.querySelector('[data-p="hint"]');
       const closeBtn = this._penBar.querySelector('[data-p="close"]');
       const commitBtn = this._penBar.querySelector('[data-p="commit"]');
@@ -1051,13 +1142,12 @@
       if (!parent || this._stickerBar) return;
       const bar = document.createElement('div');
       bar.style.cssText = [
-        'position:absolute', 'bottom:6px', 'left:50%', 'transform:translateX(-50%)',
-        'z-index:14', 'display:none', 'align-items:center', 'gap:4px',
-        'padding:4px 7px', 'border-radius:999px',
-        'background:rgba(27,22,19,0.88)', 'color:#FFFDF8',
+        'position:relative', 'margin:6px auto 0',
+        'z-index:14', 'display:none', 'align-items:center', 'justify-content:center', 'gap:4px',
+        'padding:5px 9px', 'border-radius:999px', 'width:fit-content', 'max-width:100%',
+        'background:rgba(27,22,19,0.92)', 'color:#FFFDF8',
         'font-size:11px', 'font-weight:700', 'white-space:nowrap',
-        'box-shadow:0 6px 18px rgba(14,18,20,0.32)', 'backdrop-filter:blur(6px)',
-        'max-width:calc(100% - 12px)'
+        'box-shadow:0 4px 12px rgba(14,18,20,0.2)', 'flex-wrap:wrap'
       ].join(';');
       bar.innerHTML = `
         <button type="button" data-st="move" title="移动/缩放/旋转" style="border:none;background:#E25A2B;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;cursor:pointer;">移动</button>
@@ -1118,7 +1208,11 @@
         e.stopPropagation();
         this.cancelSticker();
       });
-      parent.appendChild(bar);
+      if (parent.parentElement) {
+        parent.parentElement.insertBefore(bar, parent.nextSibling);
+      } else {
+        parent.appendChild(bar);
+      }
       this._stickerBar = bar;
     }
 
@@ -1128,7 +1222,7 @@
         this._stickerBar.style.display = 'none';
         return;
       }
-      this._stickerBar.style.display = 'inline-flex';
+      this._stickerBar.style.display = 'flex';
       const m = this.sticker.mode;
       ['move', 'erase', 'restore'].forEach((k) => {
         const b = this._stickerBar.querySelector(`[data-st="${k}"]`);
@@ -1331,34 +1425,118 @@
       }
       const img = ectx.getImageData(0, 0, w, h);
       const d = img.data;
-      const tol = 36;
-      const corners = [[1, 1], [w - 2, 1], [1, h - 2], [w - 2, h - 2]];
-      for (const [sx, sy] of corners) {
-        const i0 = (sy * w + sx) * 4;
-        if (d[i0 + 3] < 20) continue;
-        const tr = d[i0], tg = d[i0 + 1], tb = d[i0 + 2];
-        const vis = new Uint8Array(w * h);
-        const q = [sx, sy];
-        vis[sy * w + sx] = 1;
-        while (q.length) {
-          const cy = q.pop(), cx = q.pop();
-          const idx = (cy * w + cx) * 4;
-          d[idx + 3] = 0;
-          const nb = [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]];
-          for (let k = 0; k < 4; k++) {
-            const nx = nb[k][0], ny = nb[k][1];
-            if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-            const ni = ny * w + nx;
-            if (vis[ni]) continue;
-            const pi = ni * 4;
-            if (d[pi + 3] < 20) { vis[ni] = 1; continue; }
-            if (Math.abs(d[pi] - tr) <= tol && Math.abs(d[pi + 1] - tg) <= tol && Math.abs(d[pi + 2] - tb) <= tol) {
-              vis[ni] = 1;
-              q.push(nx, ny);
+
+      // Perceptual weighted color distance (much more accurate than raw RGB box!)
+      const colorDist = (r1, g1, b1, r2, g2, b2) => {
+        const dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
+        return Math.sqrt((2 * dr * dr + 4 * dg * dg + 3 * db * db) / 9);
+      };
+
+      // 1. Sample outer border pixels to find the SINGLE dominant background color
+      //    (Protects subject parts that happen to touch one edge or corner!)
+      const borderSamples = [];
+      const stepX = Math.max(1, Math.floor(w / 16));
+      const stepY = Math.max(1, Math.floor(h / 16));
+      for (let x = 0; x < w; x += stepX) {
+        borderSamples.push([x, 0], [x, h - 1]);
+      }
+      for (let y = stepY; y < h - 1; y += stepY) {
+        borderSamples.push([0, y], [w - 1, y]);
+      }
+
+      const opaqueSamples = [];
+      for (const [bx, by] of borderSamples) {
+        const i = (by * w + bx) * 4;
+        if (d[i + 3] >= 40) opaqueSamples.push([d[i], d[i + 1], d[i + 2]]);
+      }
+      if (!opaqueSamples.length) return;
+
+      // Find the cluster with the most border pixels agreeing within distance <= 22
+      let bestCluster = [];
+      for (let a = 0; a < opaqueSamples.length; a++) {
+        const [r0, g0, b0] = opaqueSamples[a];
+        const cluster = [];
+        for (let b = 0; b < opaqueSamples.length; b++) {
+          const [r1, g1, b1] = opaqueSamples[b];
+          if (colorDist(r0, g0, b0, r1, g1, b1) <= 22) cluster.push(opaqueSamples[b]);
+        }
+        if (cluster.length > bestCluster.length) bestCluster = cluster;
+      }
+      if (!bestCluster.length) return;
+
+      let bgR = 0, bgG = 0, bgB = 0;
+      for (const [r, g, b] of bestCluster) { bgR += r; bgG += g; bgB += b; }
+      bgR = Math.round(bgR / bestCluster.length);
+      bgG = Math.round(bgG / bestCluster.length);
+      bgB = Math.round(bgB / bestCluster.length);
+
+      // 2. Seed BFS ONLY from outer border pixels that actually match the dominant background
+      const bgTol = 26;      // tight safe tolerance against dominant background
+      const stepBarrier = 18; // stops cleanly at crisp subject outlines so it never leaks inside!
+      const vis = new Uint8Array(w * h);
+      const removed = new Uint8Array(w * h);
+      const queue = [];
+
+      const trySeed = (x, y) => {
+        const p = y * w + x;
+        if (vis[p]) return;
+        const i = p * 4;
+        if (d[i + 3] < 20) { vis[p] = 1; return; }
+        if (colorDist(d[i], d[i + 1], d[i + 2], bgR, bgG, bgB) <= bgTol) {
+          vis[p] = 1;
+          queue.push(x, y);
+        }
+      };
+      for (let x = 0; x < w; x++) { trySeed(x, 0); trySeed(x, h - 1); }
+      for (let y = 1; y < h - 1; y++) { trySeed(0, y); trySeed(w - 1, y); }
+
+      let head = 0;
+      while (head < queue.length) {
+        const cx = queue[head++];
+        const cy = queue[head++];
+        const p = cy * w + cx;
+        const idx = p * 4;
+        const cr = d[idx], cg = d[idx + 1], cb = d[idx + 2];
+        d[idx + 3] = 0;
+        removed[p] = 1;
+
+        const nb = [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]];
+        for (let k = 0; k < 4; k++) {
+          const nx = nb[k][0], ny = nb[k][1];
+          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+          const np = ny * w + nx;
+          if (vis[np]) continue;
+          const pi = np * 4;
+          if (d[pi + 3] < 20) { vis[np] = 1; continue; }
+          const nr = d[pi], ng = d[pi + 1], nbCol = d[pi + 2];
+          if (
+            colorDist(nr, ng, nbCol, bgR, bgG, bgB) <= bgTol &&
+            colorDist(nr, ng, nbCol, cr, cg, cb) <= stepBarrier
+          ) {
+            vis[np] = 1;
+            queue.push(nx, ny);
+          }
+        }
+      }
+
+      // 3. Soft 1px edge feathering ONLY on boundary pixels that are partial background blend
+      const softTol = bgTol + 18;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x;
+          if (removed[p]) continue;
+          const i = p * 4;
+          if (d[i + 3] < 20) continue;
+          if (removed[p - 1] || removed[p + 1] || removed[p - w] || removed[p + w]) {
+            const dist = colorDist(d[i], d[i + 1], d[i + 2], bgR, bgG, bgB);
+            if (dist < softTol) {
+              const keepRatio = Math.max(0, Math.min(1, (dist - bgTol * 0.65) / (softTol - bgTol * 0.65)));
+              d[i + 3] = Math.round(d[i + 3] * keepRatio);
             }
           }
         }
       }
+
       ectx.putImageData(img, 0, 0);
       st.wandRemoved = true;
       this._pushStickerUndo();
